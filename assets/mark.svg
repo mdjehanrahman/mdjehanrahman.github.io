@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 50" fill="none">
+<clipPath id="disc"><circle cx="26" cy="25" r="24"/></clipPath>
+<g clip-path="url(#disc)">
+<circle cx="26" cy="25" r="24" fill="#66e5d3"/>
+<g stroke="#06131e" stroke-width="2.1">
+<path d="M-1 21C12 20 18 16 28 22S43 29 56 18M-2 26C12 25 17 20 27 26S44 34 57 23M-3 31C12 30 14 24 26 30S45 40 58 28M-4 36C10 36 14 29 25 34S44 45 58 33M-4 41C8 42 13 33 23 38S43 50 54 40M0 46C10 45 13 38 22 43L37 52"/>
+</g>
+<path d="M1 17L9 7 25 -2 44 3 55 13Q45 24 35 21C26 18 25 11 1 17" fill="#06131e"/>
+<circle cx="31" cy="11" r="7.8" fill="#f4b76c"/>
+</g></svg>
