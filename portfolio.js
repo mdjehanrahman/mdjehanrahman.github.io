@@ -126,7 +126,7 @@
   const scene = one('.scene');
   const layers = all('.layer', choices);
   const base = one('picture',scene);
-  const scenes = [
+  const nightViews = [
     ['sundarbans','Landsat 7 view of tidal channels in the Sundarbans along the Bay of Bengal.'],
     ['night','NASA satellite view of night lights across Bangladesh.'],
     ['char','Sentinel-2 view of river islands on the Jamuna near Kazipur.']
@@ -141,6 +141,43 @@
   }
   switcher.addEventListener('click', () => layerMenu(choices.hidden));
   let request = 0;
+  const daylight = [
+    ['delta','False-color Landsat view of the Ganges delta, Bangladesh.'],
+    ['bengal','Bangladesh and the Himalayas seen from space.'],
+    ['floodplain','Satellite view of a river plain in Bangladesh.']
+  ];
+  let scenes;
+  const theme = one('.mode');
+  function applyTheme(day) {
+    ++request;
+    root.classList.toggle('day',day);
+    scenes = day ? daylight : nightViews;
+    const names=day?['Ganges delta','Bangladesh','River plain']:['Sundarbans','Night lights','Jamuna River'];
+    const label=day?'Switch to dark mode':'Switch to light mode';
+    theme.setAttribute('aria-label',label);
+    theme.title=label;
+    one('meta[name="theme-color"]').content=day?'#ffffff':'#06131e';
+    one('small',choices).textContent=day?'NASA Earth Observatory':'NASA & Copernicus';
+    layers.forEach((el,i)=>{
+      el.lastChild.textContent=names[i];
+      one('img',el).src=(day?'':'assets/')+scenes[i][0]+'-small.webp';
+    });
+    const [key,alt]=scenes[Number(scene.dataset.layer)];
+    const prefix=(day?'':'assets/')+key;
+    one('source',base).srcset=prefix+'-small.webp';
+    const img=one('img',base);
+    img.alt=alt;
+    img.src=prefix+'.webp';
+  }
+  let dayMode=true;
+  try { dayMode=localStorage.getItem('atlas-theme')!=='dark'; } catch {}
+  applyTheme(dayMode);
+  theme.addEventListener('click',()=>{
+    dayMode=!dayMode;
+    applyTheme(dayMode);
+    motion(base,[{opacity:.38},{opacity:1}],400);
+    try {localStorage.setItem('atlas-theme',dayMode?'light':'dark')} catch {}
+  });
   layers.forEach((b,n) => b.addEventListener('click', () => {
     layerMenu(false);
     switcher.focus({preventScroll:true});
@@ -151,13 +188,13 @@
       if (ticket !== request) return;
       layers.forEach((el,k) => el.setAttribute('aria-pressed',String(n === k)));
       scene.dataset.layer=String(n);
-      one('source',base).srcset = 'assets/'+key+'-small.webp';
+      one('source',base).srcset = (dayMode?'':'assets/')+key+'-small.webp';
       const img = one('img',base);
       img.alt=alt;
-      img.src='assets/'+key+'.webp';
+      img.src=(dayMode?'':'assets/')+key+'.webp';
       motion(img,[{opacity:.18},{opacity:1}],620);
     };
-    pic.src = 'assets/'+key+(innerWidth<=760?'-small':'')+'.webp';
+    pic.src = (dayMode?'':'assets/')+key+(innerWidth<=760?'-small':'')+'.webp';
   }));
   document.addEventListener('click',e => {
     if (!choices.hidden && !e.target.closest('.map-choices,.layer-toggle')) layerMenu(false);

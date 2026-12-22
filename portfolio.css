@@ -603,3 +603,39 @@ figcaption{background:#041422e6;max-width:95%;font-size:.78rem}
  @keyframes layer-hint{from{opacity:.75;transform:scale(.96)}to{opacity:0;transform:scale(1.5)}}
 }
 
+
+header .brand img{aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 28%;border-radius:50%;box-shadow:0 0 0 2px var(--orange)}
+.ready .mast .mode{display:grid!important;place-items:center;width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--wash);color:var(--orange);transition:transform .28s,background .3s}
+.mode:hover{transform:rotate(17deg)}
+.day .mode g,html:not(.day) .mode svg>path{display:none}
+.day{color-scheme:light;--ink:black;--muted:black;--teal:#ffa537;--orange:#ff7824;--dark:#ffcf67;--line:#e2dbce;--paper:#fff;--wash:#fff9ef}
+.day body,.day body *{color:#000!important;text-shadow:none!important}
+.day header{background:#fffefaFA;border-color:var(--line)}
+.day .hero{background:linear-gradient(114deg,#fff 15%,#fffbf0 57%,#fff)}
+.day .scene:before{background:linear-gradient(100deg,#fff 0,transparent 52%)}
+.day .scene picture img{filter:saturate(.9) brightness(1.08)}
+.day .terrain,.day .hero:before,.day .portrait:before{filter:sepia(1) saturate(5);opacity:.24}
+.day .north{filter:drop-shadow(0 0 3px white);background:#ffffffbb;border-radius:60px;padding:5px}
+.day .primary,.day .light{background:linear-gradient(110deg,#ffc447,#ff913b);border-color:transparent;box-shadow:0 5px 18px #ff902022}
+.day :is(.primary,.light):hover{background:#ffd365}
+.day :is(.secondary,.switch,.contact-btn,.copy,.filters button,.return-map){border-color:#b8a994;background:#fff}
+.day :is(.contact-btn,.switch,.copy,.secondary,.filters button,.return-map):hover,.day .filters button[aria-pressed=true]{background:#ffd574;border-color:#fca435}
+.day :is(.scene-tools .map-open,.layer-toggle,.map-choices,.project .open-mark,figcaption,.dismiss,.skip){background:#fffffff5;box-shadow:0 5px 22px #412c1a2b;border-color:#fffc}
+.day :is(.scene-tools .map-open,.layer-toggle,.layer):hover,.day .layer[aria-pressed=true],.day .layer-toggle[aria-expanded=true]{background:#ffdc89}
+.day .thumb,.day .citation,.day #contact{background:#fff1da}
+.day .map-panel{background-color:#edf7f6}
+.day .map-panel img{filter:none}
+.day .map .pin:before{background:white}
+.day .map .pin[aria-pressed=true]:before,.day .map .pin:hover:before{background:#ffd16a}
+.day .halo{border-color:#f48321}
+.day .intro em{background:linear-gradient(transparent 84%,#ffca65 84%,#ffca65 94%,transparent 94%)}
+.day .cover img{filter:saturate(1.4) brightness(1.18)}
+.day .where .soc:hover,.day .email-row a:hover{background:#ffe5ac}
+.day .mast .mode{background:#fff2d7;border-color:#efc47a}
+.day .mast nav a[aria-current=location]:after{background:#f77d1d}
+@media(min-width:941px){.mast{gap:clamp(.5rem,1vw,1rem)}.mast nav{margin-inline:auto}.mast .contact-btn{margin-left:auto}.mast .brand{margin-right:auto}}
+@media(max-width:1050px){.mast .contact-btn{display:none}}
+@media(max-width:940px){.mast .mode{margin-left:auto}}
+@media(max-width:370px){.mast .brand{font-size:.84rem;gap:.32rem}.mast .brand img{width:28px}.ready .mast .mode{width:36px;height:36px}.mast{gap:.1rem}}
+@media(prefers-reduced-motion:no-preference){body,header,.hero,.paper,.mode{transition:background-color .28s,color .28s}}
+@media(min-width:371px) and (max-width:405px){.mast .brand{font-size:.9rem;gap:.4rem}.mast .brand img{width:32px}}

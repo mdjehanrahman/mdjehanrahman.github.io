@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="day">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#06131e">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Muhammad Jehan Rahman studies urban and regional planning at RUET, Bangladesh. Explore GIS fieldwork, research on groundwater, flood-resilient housing and urban fire safety, publications and a downloadable CV.">
 <title>Muhammad Jehan Rahman — Urban &amp; Regional Planning</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="portfolio.css">
-<script defer src="portfolio.js"></script>
+<link rel="stylesheet" href="portfolio.css?v=2">
+<script defer src="portfolio.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#research">Skip to research</a>
 <header>
- <div class="wrap mast"><a class="brand" href="#home"><img width="44" height="42" src="assets/mark.svg" alt=""><span>Muhammad Jehan Rahman</span></a>
+ <div class="wrap mast"><a class="brand" href="#home"><img width="44" height="42" src="assets/jehan-rahman.jpg" alt=""><span>Muhammad Jehan Rahman</span></a>
  <nav id="navigation" aria-label="Main"><a href="#home" aria-current="location">Home</a>
 <a href="#research">Research</a>
 <a href="#publications">Publications</a>
@@ -23,6 +23,7 @@
 <a href="#about">About</a>
  <a class="mobile-contact" href="#contact">Contact</a></nav>
  <a class="btn contact-btn" href="#contact"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg> Get in touch</a>
+ <button type="button" class="js-only mode" aria-label="Switch to dark mode" title="Switch to dark mode"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/><g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
  <button type="button" id="burger" class="js-only" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
  </div><div class="progress"></div>
 </header>
@@ -30,17 +31,17 @@
 <section id="home" class="hero">
  <div class="terrain" aria-hidden="true"></div>
  <div class="scene" data-layer="0">
- <picture><source media="(max-width: 760px)" srcset="assets/sundarbans-small.webp">
- <img src="assets/sundarbans.webp" width="1728" height="1152" alt="Landsat 7 view of tidal channels in the Sundarbans along the Bay of Bengal." fetchpriority="high"></picture>
+ <picture><source media="(max-width: 760px)" srcset="delta-small.webp">
+ <img src="delta.webp" width="1728" height="1152" alt="False-color Landsat view of the Ganges delta, Bangladesh." fetchpriority="high"></picture>
  <div class="geo-grid" aria-hidden="true"></div>
  <div class="north" aria-hidden="true"><svg viewBox="0 0 66 85" fill="none" stroke="currentColor"><circle cx="33" cy="49" r="26"/><circle cx="33" cy="49" r="23" stroke-dasharray="1 3.02"/><path d="M33 17v6M33 75v6M1 49h9M56 49h9"/><path d="M33 27 42 66 33 58 24 66Z"/><path d="M33 27 42 66 33 58Z" fill="currentColor"/></svg></div>
  <div class="scene-tools js-only">
  <div class="map-choices" role="group" aria-label="Satellite views" hidden>
   <span>Map layers</span>
-  <button type="button" class="layer" aria-pressed="true"><img alt="" loading="lazy" width="52" height="35" src="assets/sundarbans-small.webp">Sundarbans</button>
-<button type="button" class="layer" aria-pressed="false"><img alt="" loading="lazy" width="52" height="35" src="assets/night-small.webp">Night lights</button>
-<button type="button" class="layer" aria-pressed="false"><img alt="" loading="lazy" width="52" height="35" src="assets/char-small.webp">Jamuna River</button>
-  <small>NASA &amp; Copernicus</small>
+  <button type="button" class="layer" aria-pressed="true"><img alt="" loading="lazy" width="52" height="35" src="delta-small.webp">Ganges delta</button>
+<button type="button" class="layer" aria-pressed="false"><img alt="" loading="lazy" width="52" height="35" src="bengal-small.webp">Bangladesh</button>
+<button type="button" class="layer" aria-pressed="false"><img alt="" loading="lazy" width="52" height="35" src="floodplain-small.webp">River plain</button>
+  <small>NASA Earth Observatory</small>
  </div>
  <button class="layer-toggle" aria-expanded="false" aria-label="Map layers" title="Map layers" type="button"><svg class="icon i-layers" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg></button>
  <button class="map-open js-only" type="button" aria-haspopup="dialog"><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6 9 3l6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg> Research map</button>
@@ -49,10 +50,10 @@
  <div class="wrap hero-inner">
  <div class="intro">
   <div class="eyebrow">Urban &amp; Regional Planning</div>
-  <h1 aria-label="Muhammad Jehan Rahman">Muhammad <br>Jehan <em>Rahman<span>.</span></em></h1>
+  <h1 aria-label="Muhammad Jehan Rahman">Muhammad <br>Jehan <em>Rahman</em></h1>
   <p>I’m a final-year planning student at <strong>RUET</strong>. I use GIS, remote sensing and fieldwork to study groundwater, flood resilience and urban safety in Bangladesh.</p>
   <div class="actions"><a class="btn primary" href="#research"><svg class="icon i-layers" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Explore research</a><a class="btn secondary" href="Muhammad-Jehan-Rahman-CV.pdf" download><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Download CV</a></div>
-  <div class="where"><span><svg class="icon i-pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Rajshahi, Bangladesh</span><a class="soc" aria-label="Email Muhammad Jehan Rahman" href="mailto:jehan.research@gmail.com"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg></a><a class="soc" href="https://www.linkedin.com/in/jehanrahmanofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-in" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M19.5 2A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2ZM5 9v10h3V9Zm1.5-4.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9v10h3v-5.4c0-2.8 3.3-2.9 3.3 0V19h3v-6.4c0-4.7-5-4.6-6.3-2.3V9Z"/></svg></a>
+  <div class="where"><span><svg class="icon i-pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Rajshahi, Bangladesh</span><a class="soc" aria-label="Email Muhammad Jehan Rahman in Gmail" title="Compose in Gmail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jehan.research@gmail.com"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg></a><a class="soc" href="https://www.linkedin.com/in/jehanrahmanofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-in" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M19.5 2A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2ZM5 9v10h3V9Zm1.5-4.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9v10h3v-5.4c0-2.8 3.3-2.9 3.3 0V19h3v-6.4c0-4.7-5-4.6-6.3-2.3V9Z"/></svg></a>
 <a class="soc" href="https://www.researchgate.net/profile/Md-Jehan-Rahman" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><svg class="icon i-rg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h6M4 6h6c5.7 0 5.5 7-.2 7H7m0-7v14m3-7 5 7h2"/><path d="M21.3 4a3 3 0 0 0-4.8 2.4c0 3.1 2.8 4.2 4.8 2.8V7h-1.7" stroke-width="1.45"/></svg></a></div>
  </div>
  </div>
@@ -197,8 +198,10 @@
 <footer class="wrap"><a class="brand" href="#home"><img width="44" height="42" src="assets/mark.svg" alt=""><span>Muhammad Jehan Rahman</span></a><small>© 2026 Muhammad Jehan Rahman</small><button class="credits-open js-only" type="button" aria-haspopup="dialog">Image credits</button><a href="#home">Back to top</a></footer>
 <dialog id="sources" aria-labelledby="source-title"><div class="modal-body"><button type="button" autofocus class="dismiss" aria-label="Close"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
 <h2 id="source-title">Image <em>credits</em></h2>
+<h3>Bangladesh in daylight</h3>
+<p>NASA’s <a href="https://science.nasa.gov/resource/ganges-river-delta/">Ganges River Delta</a> shows river channels in false color. The other two views show <a href="https://science.nasa.gov/earth/earth-observatory/bangladesh-77364/">Bangladesh and the Himalayas</a> and the river plain from <a href="https://science.nasa.gov/earth/earth-observatory/rising-flood-risks-in-bangladesh-150274/">Rising Flood Risks in Bangladesh</a>.</p>
 <h3>Sundarbans</h3>
-<p>The opening image combines three Landsat 7 observations from 1999 and 2000. Jesse Allen created it for <a href="https://science.nasa.gov/earth/earth-observatory/sundarbans-bangladesh-7028/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a> with data from the University of Maryland’s Global Land Cover Facility.</p>
+<p>The dark theme’s opening image combines three Landsat 7 observations from 1999 and 2000. Jesse Allen created it for <a href="https://science.nasa.gov/earth/earth-observatory/sundarbans-bangladesh-7028/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a> with data from the University of Maryland’s Global Land Cover Facility.</p>
 <h3>Bangladesh at night</h3>
 <p>Lauren Dauphin, <a href="https://science.nasa.gov/earth/earth-observatory/rising-flood-risks-in-bangladesh-150274/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a>. The VIIRS instrument on Suomi NPP recorded these lights on 1 December 2021.</p>
 <h3>Regional project views</h3>
