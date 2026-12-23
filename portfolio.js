@@ -49,15 +49,6 @@
       one('a',menu).focus();
     }
   });
-  const projectsButton = one('.switch');
-  projectsButton.addEventListener('click', () => {
-    const open = grid.classList.toggle('list');
-    projectsButton.setAttribute('aria-expanded', String(open));
-    one('span',projectsButton).textContent = open ? 'Featured (3)' : 'All projects (7)';
-    one('#study-title').firstChild.textContent = open ? 'All ' : 'Selected ';
-    all('.project',grid).forEach((el,i) => reveal(el, i*32));
-  });
-
   function filterPapers(kind) {
     let visible = 0;
     for (const b of filters) b.setAttribute('aria-pressed',String(b.dataset.filter === kind));
@@ -79,16 +70,17 @@
     let reset;
     btn.addEventListener('click', async () => {
       const section = btn.closest('.abstract');
-      const source = one('.citation',section);
+      const source = one(btn.dataset.copy ? '.bibtex' : '.citation',section);
+      const idle = btn.dataset.copy ? 'Copy BibTeX' : 'Copy citation';
       const label = one('span',btn);
       clearTimeout(reset);
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
         label.textContent = 'Copied';
-        reset = setTimeout(() => {label.textContent = 'Copy citation'}, 2200);
+        reset = setTimeout(() => {label.textContent = idle}, 2200);
       } catch {
         source.hidden = !source.hidden;
-        label.textContent = source.hidden ? 'Copy citation' : 'Hide citation';
+        label.textContent = source.hidden ? idle : 'Hide text';
         if (!source.hidden) {
           const range = document.createRange();
           range.selectNodeContents(source);
@@ -142,9 +134,9 @@
   switcher.addEventListener('click', () => layerMenu(choices.hidden));
   let request = 0;
   const daylight = [
-    ['delta','False-color Landsat view of the Ganges delta, Bangladesh.'],
+    ['coast','Landsat view of river channels winding through the Sundarbans to the Bay of Bengal.'],
     ['bengal','Bangladesh and the Himalayas seen from space.'],
-    ['floodplain','Satellite view of a river plain in Bangladesh.']
+    ['delta','False-color Landsat view of the Ganges delta, Bangladesh.']
   ];
   let scenes;
   const theme = one('.mode');
@@ -152,7 +144,7 @@
     ++request;
     root.classList.toggle('day',day);
     scenes = day ? daylight : nightViews;
-    const names=day?['Ganges delta','Bangladesh','River plain']:['Sundarbans','Night lights','Jamuna River'];
+    const names=day?['Sundarbans','Bangladesh','Ganges delta']:['Sundarbans','Night lights','Jamuna River'];
     const label=day?'Switch to dark mode':'Switch to light mode';
     theme.setAttribute('aria-label',label);
     theme.title=label;
@@ -255,21 +247,71 @@
   });
   one('.map-open').addEventListener('click', () => show(map));
   one('.return-map').addEventListener('click', () => {
-    const n = topics.indexOf(drawer.firstElementChild);
-    choosePoint([0,1,2,1,0,0,0][n]);
+    choosePoint({'case-market':0,'case-library':0,'case-walking':0,'case-barind':1,'case-costs':1,'case-char':2}[drawer.firstElementChild.id] ?? 0);
     returnToMap = true;
     hide(detail);
   });
+  // Picture strips scroll by touch or trackpad. The buttons and arrow keys move one picture at a time.
+  topics.forEach(topic => {
+    const strip = one('.gallery',topic);
+    const nav = one('.gallery-nav',topic);
+    if (!nav) return;
+    const total = strip.children.length;
+    const now = () => Math.round(strip.scrollLeft / Math.max(1,strip.clientWidth));
+    const go = n => strip.scrollTo({left:Math.max(0,Math.min(total-1,n))*strip.clientWidth,behavior:reduce.matches?'auto':'smooth'});
+    const mark = () => {
+      const n = now();
+      one('.g-count',nav).textContent = (n+1)+' of '+total;
+      one('.g-prev',nav).disabled = n === 0;
+      one('.g-next',nav).disabled = n === total-1;
+    };
+    one('.g-prev',nav).addEventListener('click',()=>go(now()-1));
+    one('.g-next',nav).addEventListener('click',()=>go(now()+1));
+    strip.addEventListener('keydown',e=>{
+      if (e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+      e.preventDefault();
+      go(now()+(e.key==='ArrowRight'?1:-1));
+    });
+    strip.addEventListener('scroll',mark,{passive:true});
+    mark();
+  });
+  // The picture on a card grows into the open project where the browser supports it.
+  function morph(link,change,topic) {
+    const from = one('.cover img',link);
+    if (!from || !document.startViewTransition || reduce.matches) return change();
+    from.style.viewTransitionName = 'project';
+    const move = document.startViewTransition(() => {
+      from.style.viewTransitionName = '';
+      change();
+      one('.gallery img',topic).style.viewTransitionName = 'project';
+    });
+    move.finished.finally(() => { one('.gallery img',topic).style.viewTransitionName = ''; });
+  }
   all('[data-case]').forEach(link => link.addEventListener('click',e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const topic = topics.find(a => a.id === 'case-' + link.dataset.case);
     if (!topic || !detail.showModal) return;
     e.preventDefault();
     if (map.open) map.close();
-    restore();
-    drawer.append(topic);
-    one('h2',topic).id = 'case-heading';
-    show(detail);
+    if (detail.open) {
+      // "Next project" swaps the study inside the open panel.
+      restore();
+      drawer.append(topic);
+      one('h2',topic).id = 'case-heading';
+      detail.scrollTop = 0;
+      reveal(topic);
+      one('.dismiss',detail).focus({preventScroll:true});
+      return;
+    }
+    morph(link,() => {
+      restore();
+      drawer.append(topic);
+      one('h2',topic).id = 'case-heading';
+      one('.gallery',topic).scrollLeft = 0;
+      detail.showModal();
+      detail.scrollTop = 0;
+    },topic);
+    if (!one('.cover',link)) motion(detail,[{opacity:0},{opacity:1}],300);
   }));
   function openCitation(paper) {
     if (map.open) map.close();
@@ -303,7 +345,7 @@
     if (section !== active) {
       active = section;
       for (const link of activeLinks) {
-        if (link.hash === '#' + active.id) link.setAttribute('aria-current','location');
+        if (link.hash === '#' + (active.id === 'model' ? 'research' : active.id)) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
       }
     }
@@ -332,7 +374,7 @@
         reveal(target,offset > 0 && innerWidth > 760 ? offset * 60 : 0);
       }
     }, { threshold: .06 });
-    all('.section-top, .project:not(.extra), .role, .station, .bio, .credentials, #contact .wrap').forEach(el=>observer.observe(el));
+    all('.project').forEach(el=>observer.observe(el));
   }
 
   const halo = one('.halo');
