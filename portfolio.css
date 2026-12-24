@@ -1037,8 +1037,13 @@ footer .brand img{width:2.3rem}
 @media print{.plan{display:none!important}}
 
 
-/* ---------- Version 8: touch feedback on phones ---------- */
-.touch-town{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;visibility:hidden}
-.touch-town.on{visibility:visible}
+/* ---------- Version 9: a small answer to a tap; nothing while scrolling ---------- */
+.tap{position:fixed;left:0;top:0;width:84px;height:84px;pointer-events:none;z-index:70;visibility:hidden}
+.tap.on{visibility:visible}
 a,button,summary{-webkit-tap-highlight-color:transparent}
-@media print{.touch-town{display:none}}
+@media(pointer:coarse){
+ .btn:active,.mode:active,.snow-switch:active{transition:scale .1s}
+ .btn:active,.mode:active,.snow-switch:active{scale:.95}
+ .project:active .cover,.post-card:active{scale:.985}
+}
+@media print{.tap{display:none}}
