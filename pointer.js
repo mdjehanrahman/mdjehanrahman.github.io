@@ -28,9 +28,9 @@
   function sunlight() {
     if (ground) {
       const r = ground.getBoundingClientRect(), px = lx - r.left, py = ly - r.top;
-      plan.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
-      // The drawing stays still on the page while the opening moves over it.
-      plan.style.backgroundPosition = (280 - px).toFixed(1) + 'px ' + (280 - py).toFixed(1) + 'px';
+      plan.style.translate = px.toFixed(1) + 'px ' + py.toFixed(1) + 'px';
+      // The drawing stays still on the page while the lens moves over it.
+      plan.style.backgroundPosition = (132 - px).toFixed(1) + 'px ' + (132 - py).toFixed(1) + 'px';
     }
     const boxes = [...near].map(el => [el,el.getBoundingClientRect()]);
     for (const [el,b] of boxes) {
