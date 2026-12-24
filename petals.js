@@ -1,6 +1,7 @@
 'use strict';
 // By day, autumn leaves fall across the page and the mouse is the wind that moves them. A click or tap
 // throws up a small puff of leaves. With reduced motion on, fewer leaves fall, and slowly. At night a tap on a touch screen throws golden sparks.
+// Leaves pass behind the writing, pictures and buttons. Only one or two come in front.
 // Scrolling with a finger never sets anything off.
 (() => {
   const root = document.documentElement, canvas = document.createElement('canvas'), ink = canvas.getContext('2d');
@@ -9,7 +10,9 @@
   const rand = (a,b) => a + Math.random() * (b - a);
   canvas.className = 'petals';
   canvas.setAttribute('aria-hidden','true');
-  document.body.append(canvas);
+  const behind = canvas.cloneNode(), far = behind.getContext('2d');
+  behind.classList.add('behind');
+  document.body.append(behind,canvas);
   let W = 0, H = 0, drift = [], puffs = [], rings = [], last = 0, frame = 0, top = scrollY;
   let day = root.classList.contains('day');
   const wind = {x:-999,y:-999,vx:0,vy:0,at:0};
@@ -79,32 +82,35 @@
   function size() {
     const scale = Math.min(2,devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
-    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
-    ink.setTransform(scale,0,0,scale,0,0);
-    const count = W < 700 ? (calm.matches ? 6 : 8) : Math.min(calm.matches ? 9 : 20,Math.round(W / 90));
+    for (const [c,to] of [[canvas,ink],[behind,far]]) {
+      c.width = Math.round(W * scale); c.height = Math.round(H * scale);
+      to.setTransform(scale,0,0,scale,0,0);
+    }
+const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,Math.min(11,Math.round(W / 170))), front = W < 700 || calm.matches ? 1 : 2;
     while (drift.length < count) drift.push(petal(rand(0,W),rand(-40,H)));
     drift.length = count;
+    drift.forEach((p,n) => { p.front = n < front; });
   }
-  function stamp(p,alpha,rock = 0) {
-    const face = Math.cos(p.flip), wide = .34 + .66 * Math.abs(face), full = p.size * 1.15;
+  function stamp(p,alpha,rock = 0,to = ink) {
+    const face = Math.cos(p.flip), wide = .34 + .66 * Math.abs(face), full = p.size * (to === far ? 1.15 : 1);
     for (const over of [false,true]) {
-      ink.save();
-      ink.translate(p.x + (over ? 0 : p.size * .16),p.y + (over ? 0 : p.size * .34));
-      ink.rotate(p.turn + rock); ink.scale(wide,1);
-      ink.globalAlpha = over ? alpha : alpha * .16;
-      ink.drawImage((over ? face < 0 ? backs : petals : shade)[p.kind],-full / 2,-full / 2,full,full);
-      ink.restore();
+      to.save();
+      to.translate(p.x + (over ? 0 : p.size * .16),p.y + (over ? 0 : p.size * .34));
+      to.rotate(p.turn + rock); to.scale(wide,1);
+      to.globalAlpha = over ? alpha : alpha * .16;
+      to.drawImage((over ? face < 0 ? backs : petals : shade)[p.kind],-full / 2,-full / 2,full,full);
+      to.restore();
     }
   }
   function draw(now) {
     const dt = Math.min(.04,(now - last) / 1000 || .016); last = now;
-    ink.clearRect(0,0,W,H);
+    ink.clearRect(0,0,W,H); far.clearRect(0,0,W,H);
     const gust = Math.exp(-(now - wind.at) / 140);
     const pace = calm.matches ? .5 : 1;
     if (day) for (const p of drift) {
-      const dx = p.x - wind.x, dy = p.y - wind.y, far = dx * dx + dy * dy;
-      if (gust > .05 && far < 62500) {
-        const near = (1 - Math.sqrt(far) / 250) * gust * dt;
+      const dx = p.x - wind.x, dy = p.y - wind.y, gap = dx * dx + dy * dy;
+      if (gust > .05 && gap < 62500) {
+        const near = (1 - Math.sqrt(gap) / 250) * gust * dt;
         p.vx += wind.vx * near * 9; p.vy += wind.vy * near * 9;
         p.spin += (wind.vx - wind.vy) * near * .02;
       }
@@ -120,7 +126,7 @@
       if (p.y < -170) p.y = -160;
       // Blown off the side: it is gone, and a new one starts from the top.
       if (p.x > W + 60 || p.x < -60) { p.x = rand(0,W); p.y = rand(-160,-40); p.vx = p.vy = 0; }
-      stamp(p,1,Math.sin(p.phase) * .55);
+      if (p.front) stamp(p,.95,Math.sin(p.phase) * .55); else stamp(p,.6,Math.sin(p.phase) * .55,far);
     }
     rings = rings.filter(r => now - r.born < 520);
     for (const r of rings) {
@@ -143,6 +149,7 @@
     ink.globalAlpha = 1;
     const busy = !document.hidden && ((day && drift.length) || puffs.length || rings.length);
     canvas.classList.toggle('on',Boolean(busy));
+    behind.classList.toggle('on',Boolean(busy && day));
     frame = busy ? requestAnimationFrame(draw) : 0;
   }
   const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(draw); } };

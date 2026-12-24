@@ -1040,3 +1040,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
  .btn:active,.mode:active,.snow-switch:active{scale:.95}
  .project:active .cover,.post-card:active{scale:.985}
 }
+
+
+/* ---------- Version 13: leaves pass between the colored ground and the content ---------- */
+.petals.behind{z-index:1}
+.day .hero{isolation:auto}
+.day .field>.edge{z-index:0}
+.day .field>.wrap,.day .hero-inner,.day .blog-hero>.wrap,.day .post-list,.day footer{position:relative;z-index:2}
+.day .scene-tools,.day .scene .north,.day .scene button{z-index:2}
