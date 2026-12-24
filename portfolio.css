@@ -954,7 +954,7 @@ html:not(.day) .scene img{mask-image:linear-gradient(to bottom,transparent,black
 .day .halo i{border-color:#17120c}
 .lantern{position:fixed;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:14;opacity:0;transition:opacity .5s;mix-blend-mode:screen;background:radial-gradient(circle,#ffbf5a2e 0,#ff9d3a16 34%,transparent 68%)}
 .lantern.shown{opacity:1}
-.day .lantern{mix-blend-mode:soft-light;background:radial-gradient(circle,#fffdf2f2 0,#fff3c48c 36%,transparent 68%)}
+.day .lantern{display:none}
 @media(pointer:coarse){.lantern,.halo{display:none!important}}
 body:has(dialog[open]) .halo{opacity:0}
 
@@ -1020,3 +1020,18 @@ footer .brand img{width:2.3rem}
  .lab-stage canvas.drift{height:42px}
 }
 @media print{.sun,.lantern,.edge{display:none!important}}
+
+
+/* ---------- Version 7: by day the pointer is the sun. It uncovers the street plan and turns the shadows. ---------- */
+.plan{display:none}
+@media(pointer:fine) and (hover:hover){
+ .day .plan{display:block;position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;pointer-events:none;z-index:0;opacity:0;transition:opacity .35s;background:url(assets/plan.webp) 0 0/760px 760px;mask:radial-gradient(circle closest-side,#000 0,#000c 45%,#0005 74%,transparent);will-change:transform,background-position}
+ .day .plan.shown{opacity:.92}
+ .day .plan.shown.quiet{opacity:.36}
+ .day :is(.field,.hero,.blog-hero){position:relative;isolation:isolate}
+ .day .planned{overflow-x:clip}
+ .day .field>:not(.edge,.plan),.day .blog-hero>:not(.plan){position:relative;z-index:1}
+ .day .field>.edge{z-index:2}
+ .day .sunned{box-shadow:var(--sx) var(--sy) var(--blur) -6px #5b2f1466!important;transition:none}
+}
+@media print{.plan{display:none!important}}
