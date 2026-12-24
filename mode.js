@@ -3,4 +3,5 @@
 try {
   document.documentElement.classList.toggle('day',localStorage.getItem('look') === 'light');
   document.documentElement.classList.toggle('no-snow',localStorage.getItem('snow') === 'off');
+  document.documentElement.classList.toggle('no-leaves',localStorage.getItem('leaves') === 'off');
 } catch { /* Storage can be blocked. The night theme stays. */ }

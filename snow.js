@@ -17,7 +17,7 @@
   document.body.prepend(sky);
   document.body.append(air);
   const skyInk = sky.getContext('2d'), ink = air.getContext('2d');
-  let W = 0, H = 0, flakes = [], puffs = [], drifts = [], frame = 0, last = 0, on = false;
+  let W = 0, H = 0, flakes = [], puffs = [], drifts = [], frame = 0, last = 0, on = false, wasDay = null;
 
   // The same seed gives each edge the same drift on every visit.
   const seeded = n => () => ((n = Math.imul(n ^ n >>> 15,2246822519) + 0x6D2B79F5 | 0) >>> 0) / 4294967296;
@@ -248,10 +248,12 @@
     }
   }
   function refresh() {
-    on = !root.classList.contains('day') && !root.classList.contains('no-snow');
+    // One button, two jobs: it stops and starts the leaves by day and the snow at night.
+    const day = wasDay = root.classList.contains('day'), leaves = day && !root.classList.contains('no-leaves');
+    on = !day && !root.classList.contains('no-snow');
     root.classList.toggle('snowing',on);
-    button.setAttribute('aria-pressed',String(on));
-    const label = on ? 'Turn the snow off' : 'Turn on snow and stars';
+    button.setAttribute('aria-pressed',String(day ? leaves : on));
+    const label = day ? (leaves ? 'Stop the falling leaves' : 'Start the falling leaves') : on ? 'Turn the snow off' : 'Turn on snow and stars';
     button.setAttribute('aria-label',label);
     button.title = label;
     cancelAnimationFrame(frame);
@@ -263,11 +265,15 @@
     if (!document.hidden) frame = requestAnimationFrame(tick);
   }
   button.addEventListener('click',() => {
+    if (root.classList.contains('day')) {
+      const off = root.classList.toggle('no-leaves');
+      try { localStorage.setItem('leaves',off ? 'off' : 'on'); } catch { /* The choice lasts for this visit. */ }
+      refresh();
+      return;
+    }
     const turnOn = !on;
     root.classList.toggle('no-snow',!turnOn);
     try { localStorage.setItem('snow',turnOn ? 'on' : 'off'); } catch { /* The choice lasts for this visit. */ }
-    // Snow needs the night sky, so the light theme changes first.
-    if (turnOn && root.classList.contains('day')) document.querySelector('.mode').click();
     refresh();
   });
   const watch = new IntersectionObserver(list => list.forEach(e => {
@@ -287,7 +293,7 @@
     find('.snowfield','ground');
     if (on) refresh();
   }
-  new MutationObserver(() => { if (root.classList.contains('day') === on) refresh(); }).observe(root,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(() => { if (root.classList.contains('day') !== wasDay) refresh(); }).observe(root,{attributes:true,attributeFilter:['class']});
   let wait;
   addEventListener('resize',() => { clearTimeout(wait); wait = setTimeout(refresh,180); },{passive:true});
   addEventListener('pointermove',e => { if (e.pointerType !== 'touch') brush(e.clientX,e.clientY,false); },{passive:true});

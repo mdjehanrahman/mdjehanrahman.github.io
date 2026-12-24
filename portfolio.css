@@ -1048,3 +1048,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .day .field>.edge{z-index:0}
 .day .field>.wrap,.day .hero-inner,.day .blog-hero>.wrap,.day .post-list,.day footer{position:relative;z-index:2}
 .day .scene-tools,.day .scene .north,.day .scene button{z-index:2}
+
+
+/* ---------- Version 14: the snow button becomes a leaf button by day ---------- */
+.leaf-icon{display:none}
+.day .leaf-icon{display:block}
+.day .snow-icon{display:none}
+.day .mast .snow-switch[aria-pressed=true]{background:#d9581a;border-color:#d9581a}
+.day .mast .snow-switch[aria-pressed=true] .icon{stroke:#fff}

@@ -14,7 +14,7 @@
   behind.classList.add('behind');
   document.body.append(behind,canvas);
   let W = 0, H = 0, drift = [], puffs = [], rings = [], last = 0, frame = 0, top = scrollY;
-  let day = root.classList.contains('day');
+  let day = root.classList.contains('day'), falling = !root.classList.contains('no-leaves'), shownAs = falling ? 1 : 0;
   const wind = {x:-999,y:-999,vx:0,vy:0,at:0};
 
   // Each leaf is drawn once, large, and then stamped. Half-width along the blade, from stem to tip.
@@ -107,7 +107,10 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
     ink.clearRect(0,0,W,H); far.clearRect(0,0,W,H);
     const gust = Math.exp(-(now - wind.at) / 140);
     const pace = calm.matches ? .5 : 1;
-    if (day) for (const p of drift) {
+    // Leaves fade away when they are stopped.
+    shownAs = Math.max(0,Math.min(1,shownAs + (falling ? dt * 4 : -dt * 2)));
+    if (day && shownAs) for (const p of drift) {
+      if (p.wait > now) continue;
       const dx = p.x - wind.x, dy = p.y - wind.y, gap = dx * dx + dy * dy;
       if (gust > .05 && gap < 62500) {
         const near = (1 - Math.sqrt(gap) / 250) * gust * dt;
@@ -126,7 +129,7 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
       if (p.y < -170) p.y = -160;
       // Blown off the side: it is gone, and a new one starts from the top.
       if (p.x > W + 60 || p.x < -60) { p.x = rand(0,W); p.y = rand(-160,-40); p.vx = p.vy = 0; }
-      if (p.front) stamp(p,.95,Math.sin(p.phase) * .55); else stamp(p,.6,Math.sin(p.phase) * .55,far);
+      if (p.front) stamp(p,.95 * shownAs,Math.sin(p.phase) * .55); else stamp(p,.6 * shownAs,Math.sin(p.phase) * .55,far);
     }
     rings = rings.filter(r => now - r.born < 520);
     for (const r of rings) {
@@ -147,7 +150,7 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
       } else { p.turn += p.spin * dt; p.flip += 5 * dt; stamp(p,alpha); }
     }
     ink.globalAlpha = 1;
-    const busy = !document.hidden && ((day && drift.length) || puffs.length || rings.length);
+    const busy = !document.hidden && ((day && drift.length && (falling || shownAs)) || puffs.length || rings.length);
     canvas.classList.toggle('on',Boolean(busy));
     behind.classList.toggle('on',Boolean(busy && day));
     frame = busy ? requestAnimationFrame(draw) : 0;
@@ -176,7 +179,7 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
     } else wind.vx = wind.vy = 0;
     wind.x = e.clientX; wind.y = e.clientY; wind.at = now;
   },{passive:true});
-  addEventListener('pointerdown',e => { if (day && e.pointerType === 'mouse' && e.button === 0) puff(e.clientX,e.clientY); },{passive:true});
+  addEventListener('pointerdown',e => { if (day && falling && e.pointerType === 'mouse' && e.button === 0) puff(e.clientX,e.clientY); },{passive:true});
 
   // Touch: wait a moment to see whether the finger is tapping or scrolling.
   let press = null, timer = 0;
@@ -203,7 +206,13 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
   calm.addEventListener('change',() => { size(); wake(); });
   document.addEventListener('visibilitychange',() => { if (!document.hidden) wake(); });
   new MutationObserver(() => {
-    const next = root.classList.contains('day');
+    const next = root.classList.contains('day'), fall = !root.classList.contains('no-leaves');
+    if (fall !== falling) {
+      falling = fall;
+      // A fresh start comes down from the top, a few leaves at a time.
+      if (fall) { shownAs = 1; const now = performance.now(); drift.forEach((p,n) => { p.x = rand(0,W); p.y = -30; p.vx = p.vy = 0; p.wait = now + n * rand(350,900); }); }
+      wake();
+    }
     if (next !== day) { day = next; puffs = []; rings = []; wake(); }
   }).observe(root,{attributes:true,attributeFilter:['class']});
   size();
