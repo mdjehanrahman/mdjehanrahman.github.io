@@ -165,8 +165,7 @@
     img.alt=alt;
     img.src=prefix+'.webp';
   }
-  let dayMode=true;
-  try { dayMode=localStorage.getItem('atlas-theme')!=='dark'; } catch {}
+  let dayMode=root.classList.contains('day');
   applyTheme(dayMode);
   theme.addEventListener('click',()=>{
     dayMode=!dayMode;
@@ -174,7 +173,7 @@
     layers.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===0)));
     applyTheme(dayMode);
     motion(base,[{opacity:.38},{opacity:1}],400);
-    try {localStorage.setItem('atlas-theme',dayMode?'light':'dark')} catch {}
+    try {localStorage.setItem('look',dayMode?'light':'dark')} catch {}
   });
   layers.forEach((b,n) => b.addEventListener('click', () => {
     layerMenu(false);
@@ -384,31 +383,10 @@
     all('.project').forEach(el=>observer.observe(el));
   }
 
-  const halo = one('.halo');
-  let cursorFrame;
-  function track(e) {
-    if (e.pointerType !== 'mouse' || !fine.matches || reduce.matches) return;
-    const over = Boolean(e.target.closest('a,button,summary'));
-    cancelAnimationFrame(cursorFrame);
-    cursorFrame = requestAnimationFrame(() => {
-      halo.classList.add('shown');
-      halo.classList.remove('out');
-      halo.classList.toggle('over',over);
-      halo.style.transform = 'translate3d('+(e.clientX-17)+'px,'+(e.clientY-17)+'px,0) scale('+(over?1.22:1)+')';
-    });
-  }
-  if (fine.matches) {
-    window.addEventListener('pointermove',track,{passive:true});
-    root.addEventListener('pointerleave',() => halo.classList.add('out'));
-    window.addEventListener('blur',() => halo.classList.add('out'));
-  }
   document.addEventListener('pointerdown',e => {
     if (reduce.matches || e.button !== 0 || !Element.prototype.animate) return;
     const el = e.target.closest('.btn,.filters button,.switch,.dismiss,.map-open,.copy,.return-map');
-    if (!el) {
-      if (fine.matches) motion(halo,[{opacity:.3,scale:'.6'},{opacity:1,scale:'1'}],320);
-      return;
-    }
+    if (!el) return;
     const wave = document.createElement('span');
     wave.className = 'ripple';
     wave.setAttribute('aria-hidden','true');

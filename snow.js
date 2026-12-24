@@ -1,5 +1,7 @@
 'use strict';
-// A night sky for the dark theme. Flakes fall, settle on the page and can be brushed away.
+// A night sky for the dark theme. Flakes fall and settle on the page. A mouse or finger moving
+// over the snow rolls a snowball, which grows as it picks snow up. With reduced motion on, the
+// snow falls slowly and there is no throwing. The snowflake button stops everything.
 (() => {
   const root = document.documentElement;
   const button = document.querySelector('.snow-switch');
@@ -70,7 +72,7 @@
       const body = ground ? .56 + .5 * wave(x * .6) : .6 + .46 * wave(x * 1.5);
       const taper = open ? 1 : Math.sqrt(Math.min(1,Math.max(0,edge - 3) / Math.min(70,w * .16)));
       d.full[i] = Math.max(open ? 6 : 0,Math.min(top,top * body * taper));
-      d.now[i] = d.full[i] * (still.matches ? 1 : .62);
+      d.now[i] = d.full[i] * .62;
     }
     d.grain = Array.from({length:Math.round(w / 5)},() => [random() * w,random(),random()]);
     d.dirty = true;
@@ -125,7 +127,7 @@
     const dt = Math.min(.05,(time - last) / 1000 || .016);
     last = time;
     ink.clearRect(0,0,W,H);
-    const live = [];
+    const live = [], calm = still.matches ? .5 : 1;
     for (const d of drifts) if (d.seen && d.w) {
       d.box = d.canvas.getBoundingClientRect();
       if (d.box.bottom > 0 && d.box.top < H) live.push(d);
@@ -133,7 +135,7 @@
     const wind = Math.sin(time / 7000) * 9 + 5;
     ink.fillStyle = '#fff';
     for (const f of flakes) {
-      f.y += f.v * dt;
+      f.y += f.v * dt * calm;
       f.x += (wind + Math.sin(time / 1300 + f.sway) * f.wide) * dt;
       let landed = f.y > H + 8;
       for (const d of live) {
@@ -157,32 +159,92 @@
       ink.beginPath(); ink.arc(p.x,p.y,p.r,0,7); ink.fill();
     }
     puffs = puffs.filter(p => p.t < .7);
+    if (ball) roll(dt,time);
     for (const d of live) {
       let grew = false;
       for (let i = 0; i < d.now.length; i++) if (d.now[i] < d.full[i] - .05) { d.now[i] += (d.full[i] - d.now[i]) * dt * .035; grew = true; }
       if (grew || d.dirty) { settle(d); draw(d); }
     }
   }
-  function brush(e) {
-    if (!on || still.matches) return;
-    for (const d of drifts) {
-      if (!d.seen || !d.box) continue;
-      const box = d.canvas.getBoundingClientRect();
-      const x = e.clientX - box.left, y = e.clientY - box.top;
-      if (x < -10 || x > d.w + 10 || y < -6 || y > d.h + 6) continue;
-      const at = Math.round(x / STEP);
-      if (y < d.h - PAD - (d.now[at] || 0) - 12) continue;
-      let swept = 0;
-      for (let k = -7; k <= 7; k++) {
-        const i = at + k;
-        if (d.now[i] === undefined) continue;
-        const take = d.now[i] * .6 * Math.exp(-k * k / 16);
-        d.now[i] -= take; swept += take;
+  let ball = null, speckle = seeded(9);
+  const spots = Array.from({length:16},() => [speckle() * 6.28,Math.sqrt(speckle()) * .86,.05 + speckle() * .11,speckle()]);
+  function burst(x,y,count,push = 0) {
+    for (let k = 0; k < count && puffs.length < 220; k++)
+      puffs.push({x:x + Math.random() * 20 - 10,y:y - Math.random() * 8,r:.8 + Math.random() * 2.2,t:Math.random() * .2,
+        vx:push * .35 + Math.random() * 120 - 60,vy:-30 - Math.random() * 110});
+  }
+  const height = (d,x) => d.now[Math.max(0,Math.min(d.now.length - 1,Math.round(x / STEP)))] || 0;
+  function roll(dt,time) {
+    const b = ball, d = b.d;
+    if (d) {
+      d.box = d.canvas.getBoundingClientRect();
+      if (!d.w || d.box.bottom < -40 || d.box.top > H + 40) { ball = null; return; }
+      const held = time - b.held < 170;
+      if (held) b.v += ((b.goal - b.x) * 13 - b.v) * Math.min(1,dt * 16);
+      else {
+        // Let go: the ball coasts, follows the slope and slows down.
+        b.v += (height(d,b.x - 14) - height(d,b.x + 14)) * dt * (still.matches ? 0 : 26);
+        b.v *= Math.exp(-dt * .85);
       }
-      d.dirty = true;
-      for (let k = Math.min(9,swept / 5); k > 0 && puffs.length < 160; k--)
-        puffs.push({x:e.clientX + Math.random() * 24 - 12,y:e.clientY - Math.random() * 8,r:.8 + Math.random() * 2,t:0,
-          vx:(e.movementX || 0) * 9 + Math.random() * 90 - 45,vy:-40 - Math.random() * 90});
+      const move = b.v * dt;
+      b.x += move;
+      b.turn += move / b.r;
+      let taken = 0;
+      const reach = Math.ceil(b.r / STEP) + 2, mid = Math.round(b.x / STEP);
+      for (let k = -reach; k <= reach; k++) {
+        const i = mid + k;
+        if (d.now[i] === undefined) continue;
+        const cut = Math.min(d.now[i],Math.abs(move) * .3 * Math.exp(-k * k / (reach * 1.6)));
+        d.now[i] -= cut; taken += cut;
+      }
+      if (taken) d.dirty = true;
+      b.r = Math.min(b.max,b.r + taken * .016);
+      if (Math.abs(b.v) > 160 && Math.random() < .5) burst(d.box.left + b.x,d.box.bottom - PAD - height(d,b.x),1,-b.v);
+      if (!held && Math.abs(b.v) < 5) b.rest += dt; else b.rest = 0;
+      if (b.rest > 5) b.r -= dt * 7;
+      if (b.r < 3) { ball = null; return; }
+      b.px = d.box.left + b.x;
+      b.py = d.box.bottom - PAD - height(d,b.x) - b.r * .8;
+      if (b.x < 2 || b.x > d.w - 2) {
+        if (d.kind === 'cap' && !held) { b.d = null; b.vy = -30; }
+        else { b.x = Math.max(2,Math.min(d.w - 2,b.x)); b.v *= -.45; }
+      }
+    } else {
+      // Off the edge: it falls and breaks on the next snow, or below the screen.
+      b.vy += 950 * dt; b.px += b.v * dt; b.py += b.vy * dt; b.turn += b.v * dt / b.r;
+      const land = drifts.find(x => x.seen && x.box && b.px > x.box.left && b.px < x.box.right && b.py > x.box.bottom - PAD - 4 && b.py < x.box.bottom + 26 && b.vy > 120);
+      if (land || b.py > H + 40) { if (land) burst(b.px,b.py,Math.round(b.r * 1.6)); ball = null; return; }
+    }
+    ink.save();
+    ink.globalAlpha = 1;
+    ink.translate(b.px,b.py);
+    const shade = ink.createRadialGradient(-b.r * .35,-b.r * .45,b.r * .1,0,0,b.r);
+    shade.addColorStop(0,'#ffffff'); shade.addColorStop(.62,'#f3eee6'); shade.addColorStop(1,'#b7ab9b');
+    ink.fillStyle = shade;
+    ink.beginPath(); ink.arc(0,0,b.r,0,7); ink.fill();
+    ink.rotate(b.turn);
+    ink.fillStyle = '#9c8e7b';
+    for (const [a,far,size,deep] of spots) {
+      ink.globalAlpha = .14 + deep * .24;
+      ink.beginPath(); ink.arc(Math.cos(a) * far * b.r,Math.sin(a) * far * b.r,Math.max(.6,size * b.r),0,7); ink.fill();
+    }
+    ink.restore();
+    ink.fillStyle = '#fff';
+  }
+  function brush(px,py,finger) {
+    if (!on) return;
+    const slack = finger ? 26 : 12;
+    for (const d of drifts) {
+      if (!d.seen || !d.w) continue;
+      const box = d.canvas.getBoundingClientRect(), x = px - box.left, up = box.bottom - PAD - py;
+      if (x < -6 || x > d.w + 6 || up < -slack || up > height(d,x) + slack + (ball && ball.d === d ? ball.r * 1.6 : 0)) continue;
+      const now = performance.now();
+      if (!ball || ball.d !== d) {
+        if (ball && ball.d) burst(ball.px,ball.py,Math.round(ball.r));
+        ball = {d,x,goal:x,v:0,r:finger ? 11 : 9,turn:0,rest:0,px,py,vy:0,max:d.kind === 'ground' ? 44 : d.kind === 'low' ? 32 : 25};
+      }
+      ball.goal = Math.max(2,Math.min(d.w - 2,x)); ball.held = now; ball.rest = 0;
+      return;
     }
   }
   function refresh() {
@@ -196,7 +258,6 @@
     if (!on) return;
     if (W !== innerWidth || H !== innerHeight) paintSky();
     drifts.forEach(d => { size(d); if (d.w) draw(d); });
-    if (still.matches) return;
     if (!flakes.length) flakes = Array.from({length:Math.min(120,Math.round(W * H / 13000) + 20)},() => flake(true));
     last = 0;
     if (!document.hidden) frame = requestAnimationFrame(tick);
@@ -221,7 +282,7 @@
       addDrift(el,kind);
       watch.observe(el);
     });
-    find('.project,.lab-stage,.post-cover,.shot.st-martin .frame,.shot.hills .frame','cap');
+    find('.project,.lab-stage,.post-cover','cap');
     find('.hero,.blog-hero','low');
     find('.snowfield','ground');
     if (on) refresh();
@@ -229,8 +290,12 @@
   new MutationObserver(() => { if (root.classList.contains('day') === on) refresh(); }).observe(root,{attributes:true,attributeFilter:['class']});
   let wait;
   addEventListener('resize',() => { clearTimeout(wait); wait = setTimeout(refresh,180); },{passive:true});
-  addEventListener('pointermove',brush,{passive:true});
-  addEventListener('pointerdown',brush,{passive:true});
+  addEventListener('pointermove',e => { if (e.pointerType !== 'touch') brush(e.clientX,e.clientY,false); },{passive:true});
+  // Phones cancel pointer events when a page scrolls, so fingers are followed as touches.
+  ['touchstart','touchmove'].forEach(name => addEventListener(name,e => {
+    for (const t of e.changedTouches) brush(t.clientX,t.clientY,true);
+  },{passive:true}));
+  addEventListener('pageshow',refresh);
   document.addEventListener('visibilitychange',refresh);
   document.addEventListener('posts-ready',gather);
   gather();

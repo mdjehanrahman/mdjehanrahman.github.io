@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" class="day">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; media-src https:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://api.github.com; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#080807">
 <meta name="description" content="Muhammad Jehan Rahman studies urban and regional planning at RUET, Bangladesh. Explore GIS fieldwork, research on groundwater, flood-resilient housing and urban fire safety, publications and a downloadable CV.">
 <title>Muhammad Jehan Rahman — Urban &amp; Regional Planning</title>
 <link rel="canonical" href="https://mdjehanrahman.github.io/">
@@ -13,12 +13,13 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Jehan Rahman","alternateName":["Md. Jehan Rahman","M. J. Rahman"],"url":"https://mdjehanrahman.github.io/","image":"https://mdjehanrahman.github.io/assets/jehan-rahman.jpg","jobTitle":"Undergraduate researcher in urban and regional planning","affiliation":{"@type":"CollegeOrUniversity","name":"Rajshahi University of Engineering & Technology"},"alumniOf":{"@type":"EducationalOrganization","name":"Khulna Public College"},"knowsAbout":["Urban planning","GIS","Remote sensing","Fire evacuation","Flood-resilient housing","Groundwater"],"sameAs":["https://www.linkedin.com/in/jehanrahmanofficial/","https://www.researchgate.net/profile/Md-Jehan-Rahman"]}</script>
 <link rel="preload" href="assets/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="portfolio.css?v=5">
-<script src="mode.js?v=5"></script>
-<script defer src="portfolio.js?v=5"></script>
-<script defer src="evacuation.js?v=5"></script>
-<script defer src="snow.js?v=5"></script>
-<script defer src="blog.js?v=5"></script>
+<link rel="stylesheet" href="portfolio.css?v=6">
+<script src="mode.js?v=6"></script>
+<script defer src="portfolio.js?v=6"></script>
+<script defer src="evacuation.js?v=6"></script>
+<script defer src="pointer.js?v=6"></script>
+<script defer src="snow.js?v=6"></script>
+<script defer src="blog.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#research">Skip to research</a>
@@ -40,9 +41,9 @@
 <main>
 <section id="home" class="hero">
  <div class="terrain" aria-hidden="true"></div>
- <div class="scene" data-layer="0" data-view="kazipur">
- <picture><source media="(max-width: 760px)" srcset="assets/h/kazipur-small.webp">
- <img src="assets/h/kazipur.webp" width="1900" height="1267" alt="3D model of a flood-resilient settlement on the Jamuna River, in evening light." fetchpriority="high"></picture>
+ <div class="scene" data-layer="0" data-view="kazipur-night">
+ <picture><source media="(max-width: 760px)" srcset="assets/h/kazipur-night-small.webp">
+ <img src="assets/h/kazipur-night.webp" width="1900" height="1267" alt="3D model of a flood-resilient settlement on the Jamuna River, at night, with lit windows and street lamps." fetchpriority="high"></picture>
  <div class="geo-grid" aria-hidden="true"></div>
  <div class="north" aria-hidden="true"><svg viewBox="0 0 66 85" fill="none" stroke="currentColor"><circle cx="33" cy="49" r="26"/><circle cx="33" cy="49" r="23" stroke-dasharray="1 3.02"/><path d="M33 17v6M33 75v6M1 49h9M56 49h9"/><path d="M33 27 42 66 33 58 24 66Z"/><path d="M33 27 42 66 33 58Z" fill="currentColor"/></svg></div>
  <div class="scene-tools js-only">
@@ -69,8 +70,8 @@
  </div>
  </div>
 </section>
-<section class="wrap block study" id="research">
- <div class="section-top"><h2 id="study-title">Selected <em>projects</em></h2><p class="lede">Seven projects from my thesis, two research teams, an internship and the design studio. Each one opens with a 3D scale model.</p></div>
+<section class="block study field" id="research"><i class="edge vault" aria-hidden="true"></i><div class="wrap">
+ <div class="section-top"><h2 id="study-title">Selected <em>projects</em></h2><div class="peek "><div class="peek-pic"><img src="assets/peek/hills.webp" alt="Jehan seen from behind, looking over hills covered in cloud" width="440" height="440" loading="lazy" decoding="async"></div><p>Seven projects from my thesis, two research teams, an internship and the design studio. Each one opens with a 3D scale model.</p></div></div>
  <div class="projects" id="project-grid">
  <a class="project wide" href="#case-market" data-case="market">
  <div class="cover"><img src="assets/p/market.webp" srcset="assets/p/market-s.webp 800w, assets/p/market.webp 1488w" sizes="(max-width:760px) 90vw, 58vw" alt="" width="1488" height="1000" loading="lazy" decoding="async"></div>
@@ -94,9 +95,9 @@
  <div class="cover"><img src="assets/p/plan.webp" srcset="assets/p/plan-s.webp 800w, assets/p/plan.webp 1488w" sizes="(max-width:760px) 90vw, 45vw" alt="" width="1488" height="1000" loading="lazy" decoding="async"></div>
  <div class="project-info"><div class="kicker">Planning internship</div><h3>Nawabganj Upazila Development Plan</h3><span class="question">How can mapped features and public input inform the same development plan?</span></div><span class="open-mark"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M12 4.5v15"/></svg></span></a>
  </div>
-</section>
-<section class="lab block" id="model" aria-labelledby="lab-title"><div class="wrap lab-grid">
- <div class="lab-text"><h2 id="lab-title">Close an exit. <em>See what happens.</em></h2>
+</div></section>
+<section class="lab block field" id="model" aria-labelledby="lab-title"><i class="edge arcade" aria-hidden="true"></i><div class="wrap lab-grid">
+ <div class="lab-text"><div class="peek small"><div class="peek-pic"><img src="assets/peek/aisle.webp" alt="A narrow market aisle lined with clothes and bags" width="440" height="440" loading="lazy" decoding="async"></div><p>An aisle inside RDA Market, the building in my thesis.</p></div><h2 id="lab-title">Close an exit. <em>See what happens.</em></h2>
  <p>My thesis asks how a crowd leaves a market. This small model works on the same idea. Every dot is a person walking to the nearest open exit, and each exit lets only a few people through at a time.</p>
  <p>Press start, then run it again with an exit closed.</p>
  <div class="lab-controls js-only"><button type="button" class="btn primary" id="sim-start">Start evacuation</button><button type="button" class="btn secondary" id="sim-reset">Reset</button></div>
@@ -105,8 +106,8 @@
  <div class="lab-stage"><canvas id="sim" width="1200" height="800" role="img" aria-label="Floor plan of a small market with 320 people and four exits"></canvas>
  <div class="lab-read"><span><b id="sim-left">320</b> people inside</span><span><b id="sim-time">0:00</b> model time</span><span id="sim-last" aria-live="polite">Open exits: A, B, C, D</span></div></div>
 </div></section>
-<section class="pubs block" id="publications"><div class="wrap">
-<div class="section-top"><h2>Publications <em>&amp; papers</em></h2></div>
+<section class="pubs block field" id="publications"><i class="edge jali" aria-hidden="true"></i><div class="wrap">
+<div class="section-top"><h2>Publications <em>&amp; papers</em></h2><div class="peek "><div class="peek-pic"><img src="assets/peek/gate.webp" alt="The main gate of RUET at night, covered in colored lights" width="440" height="440" loading="lazy" decoding="async"></div><p>One published article, one preprint, one symposium paper and five conference submissions, written while studying at RUET.</p></div></div>
 <div class="filters js-only" aria-label="Filter publications" role="group">
 <button type="button" data-filter="All" aria-pressed="true">All<span>8</span></button><button type="button" data-filter="Published" aria-pressed="false">Published<span>1</span></button><button type="button" data-filter="Preprint" aria-pressed="false">Preprint<span>1</span></button><button type="button" data-filter="Presented" aria-pressed="false">Presented<span>1</span></button><button type="button" data-filter="Submitted" aria-pressed="false">Submitted<span>5</span></button></div>
 <p class="sr" id="filter-status" aria-live="polite"></p>
@@ -201,17 +202,17 @@
  </div></details>
 </div>
 </div></section>
-<section id="experience" class="block wrap split">
+<section id="experience" class="block field"><i class="edge steps" aria-hidden="true"></i><div class="wrap split">
 <div class="station"><div class="eyebrow">Fieldwork &amp; practice</div><h2>Experience</h2>
-<p>Two groundwater studies at RUET and a planning internship in Dhaka took me from field surveys to public hearings.</p><a class="btn secondary" href="Muhammad-Jehan-Rahman-CV.pdf" download><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Download CV</a></div>
+<p>Two groundwater studies at RUET and a planning internship in Dhaka took me from field surveys to public hearings.</p><a class="btn secondary" href="Muhammad-Jehan-Rahman-CV.pdf" download><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Download CV</a><div class="peek "><div class="peek-pic"><img src="assets/peek/barind.webp" alt="Satellite view of small fields and villages in the Barind Tract" width="440" height="440" loading="lazy" decoding="async"></div><p>The Barind Tract from space. My groundwater fieldwork took place on this land.</p></div></div>
 <div class="roles">
 <article class="role">
 <div class="kicker">Oct 2025 – Jun 2026</div><h3>Undergraduate Research Assistant</h3><strong>Department of Urban &amp; Regional Planning, RUET</strong><p>I mapped land use and land cover for a study on groundwater depletion and the loss of ecosystem services. I also conducted field surveys and joined interviews and focus groups.</p><a href="#case-barind" data-case="barind" class="case-link">Project details<svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M12 4.5v15"/></svg></a></article><article class="role">
 <div class="kicker">Oct 2025 – Jun 2026</div><h3>Undergraduate Research Assistant</h3><strong>Department of Urban &amp; Regional Planning, RUET</strong><p>For a second team studying the wider costs of groundwater extraction, I collected survey data and prepared primary and secondary datasets for analysis.</p><a href="#case-costs" data-case="costs" class="case-link">Project details<svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M12 4.5v15"/></svg></a></article><article class="role">
 <div class="kicker">Feb – Mar 2026</div><h3>Planning Intern</h3><strong>Sheltech Consultants (Pvt.) Ltd., Dhaka</strong><p>I digitized features for the Nawabganj Upazila Development Plan and helped conduct public hearings, workshops and community meetings.</p><a href="#case-plan" data-case="plan" class="case-link">Project details<svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M12 4.5v15"/></svg></a></article>
-</div></section>
-<section class="about block" id="about"><div class="wrap">
-<div class="bio"><div class="portrait"><img src="assets/portrait.webp" alt="Muhammad Jehan Rahman in a navy suit, standing by a white column" width="812" height="944" loading="lazy"></div>
+</div></div></section>
+<section class="about block field" id="about"><i class="edge houses" aria-hidden="true"></i><div class="wrap">
+<div class="bio"><div class="portrait"><img src="assets/portrait.webp" alt="Muhammad Jehan Rahman sitting on coral rocks by the sea at St. Martin’s Island" width="900" height="1047" loading="lazy"></div>
 <div class="bio-text"><div class="eyebrow">About me</div><h2>Muhammad Jehan <em>Rahman</em></h2>
 <p>I study Urban &amp; Regional Planning at Rajshahi University of Engineering &amp; Technology (RUET). My work starts with the decisions people face every day. Can a farmer still get water for a field? Can a shopper get out of a crowded market in a fire?</p>
 <p>I bring what I learn in interviews and on site visits back to maps and planning proposals. For my undergraduate thesis, I’m studying evacuation at RDA Market in Rajshahi with my supervisor, Nazia Hossain.</p>
@@ -225,29 +226,22 @@
 <details><summary>Training &amp; recognition <svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M12 4.5v15"/></svg></summary><div class="records">
 <div><b>6 Nov 2026</b><p><strong>Master AI Tools for Research</strong><br>Certificate of achievement · WiseUp Communications</p></div><div><b>20 Aug 2026</b><p><strong>Paper presentation at ISEE 2026</strong><br>Barnoi River waste disposal study · International Symposium on Energy & Environment, RUET</p></div><div><b>Feb – Mar 2026</b><p><strong>Development planning training</strong><br>Nawabganj Upazila Development Plan · Sheltech Consultants</p></div><div><b>13 Dec 2024</b><p><strong>Drone-based geospatial data collection and processing</strong><br>Department of Urban & Regional Planning and RUET GIS Club · Led by Tiller</p></div><div><b>2024</b><p><strong>Second place, Freshers’ Debate Competition</strong><br>RUET Debating Club</p></div><div><b>25 Jan 2023</b><p><strong>Digital marketing certificate</strong><br>eShikhon · Social media, search, email and Google AdSense</p></div></div></details>
 </div></div></section>
-<section class="life block" id="life" aria-labelledby="life-title"><div class="wrap"><div class="section-top"><h2 id="life-title">Outside the <em>studio</em></h2><p class="lede">A few pictures from away from the maps and models.</p></div>
-<div class="spread">
-<figure class="shot st-martin"><div class="frame"><img src="assets/life/st-martin.webp" srcset="assets/life/st-martin-small.webp 700w, assets/life/st-martin.webp 1200w" sizes="(max-width:760px) 90vw, 55vw" alt="Jehan sitting on coral rocks by the sea, looking to the side" width="1200" height="1600" loading="lazy" decoding="async"></div><figcaption>St. Martin’s Island</figcaption></figure>
-<figure class="shot hills"><div class="frame"><img src="assets/life/hills.webp" srcset="assets/life/hills-small.webp 800w, assets/life/hills.webp 1251w" sizes="(max-width:760px) 90vw, 55vw" alt="Jehan seen from behind, facing hills and a valley full of cloud at sunrise" width="1251" height="622" loading="lazy" decoding="async"></div><figcaption>Above the clouds at sunrise</figcaption></figure>
-<figure class="shot gate"><div class="frame"><img src="assets/life/gate.webp" srcset="assets/life/gate-small.webp 800w, assets/life/gate.webp 1500w" sizes="(max-width:760px) 90vw, 55vw" alt="The arched main gate of RUET covered in colored lights, reflected on a wet road" width="1500" height="748" loading="lazy" decoding="async"></div><figcaption>The RUET gate, lit for University Day</figcaption></figure>
-<figure class="shot suit"><div class="frame"><img src="assets/life/suit.webp" srcset="assets/life/suit-small.webp 600w, assets/life/suit.webp 710w" sizes="(max-width:760px) 90vw, 55vw" alt="Jehan in a navy suit in front of a brick fence" width="710" height="793" loading="lazy" decoding="async"></div><figcaption>Suit and tie</figcaption></figure>
-</div></div></section>
-<section class="latest block" id="blog"><div class="wrap"><div class="section-top"><h2>From the <em>blog</em></h2><a class="btn secondary" href="blog.html">See all posts</a></div>
+<section class="latest block field" id="blog"><i class="edge river" aria-hidden="true"></i><div class="wrap"><div class="section-top"><div><h2>From the <em>blog</em></h2><div class="peek small"><div class="peek-pic"><img src="assets/peek/sea.webp" alt="Waves breaking on dark coral rocks" width="440" height="440" loading="lazy" decoding="async"></div><p>My own writing, in English and Bangla.</p></div></div><a class="btn secondary" href="blog.html">See all posts</a></div>
 <div class="latest-list" id="latest-posts"><p>Loading the latest posts…</p></div><noscript><p>The blog needs JavaScript to load its posts.</p></noscript></div></section>
-<section id="contact"><div class="wrap">
-<div><div class="eyebrow">Contact</div><h2>Get in <em>touch</em></h2><p>I’m open to research collaborations and graduate study opportunities in urban planning and geoinformatics.</p><div class="email-row"><a href="mailto:jehan.research@gmail.com"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>jehan.research@gmail.com</a><button type="button" class="js-only" aria-label="Copy email" aria-live="polite"><svg class="icon i-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.3" y="8.3" width="12.7" height="13" rx="2"/><path d="M15.8 5.3v-.5c0-1.3-.8-2-2-2H4.7c-1.3 0-2 .7-2 2v9.1a2 2 0 0 0 2 2h.7"/></svg><span></span></button></div></div>
+<section id="contact" class="field"><i class="edge vault" aria-hidden="true"></i><div class="wrap">
+<div><div class="peek-pic face"><img src="assets/peek/face.webp" alt="Portrait of Jehan by the sea" width="440" height="440" loading="lazy" decoding="async"></div><div class="eyebrow">Contact</div><h2>Get in <em>touch</em></h2><p>I’m open to research collaborations and graduate study opportunities in urban planning and geoinformatics.</p><div class="email-row"><a href="mailto:jehan.research@gmail.com"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>jehan.research@gmail.com</a><button type="button" class="js-only" aria-label="Copy email" aria-live="polite"><svg class="icon i-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.3" y="8.3" width="12.7" height="13" rx="2"/><path d="M15.8 5.3v-.5c0-1.3-.8-2-2-2H4.7c-1.3 0-2 .7-2 2v9.1a2 2 0 0 0 2 2h.7"/></svg><span></span></button></div></div>
 <div class="actions"><a class="btn light" href="https://www.linkedin.com/in/jehanrahmanofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-in" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M19.5 2A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2ZM5 9v10h3V9Zm1.5-4.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9v10h3v-5.4c0-2.8 3.3-2.9 3.3 0V19h3v-6.4c0-4.7-5-4.6-6.3-2.3V9Z"/></svg>LinkedIn</a>
 <a class="btn light" href="https://www.researchgate.net/profile/Md-Jehan-Rahman" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><svg class="icon i-rg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h6M4 6h6c5.7 0 5.5 7-.2 7H7m0-7v14m3-7 5 7h2"/><path d="M21.3 4a3 3 0 0 0-4.8 2.4c0 3.1 2.8 4.2 4.8 2.8V7h-1.7" stroke-width="1.45"/></svg>ResearchGate</a></div>
 </div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#home"><img width="44" height="42" src="assets/mark.svg" alt=""><span>Muhammad Jehan Rahman</span></a><small>© 2026 Muhammad Jehan Rahman</small><button class="credits-open js-only" type="button" aria-haspopup="dialog">Image credits</button><a href="#home">Back to top</a></footer>
+<footer class="wrap"><a class="brand" href="#home"><img width="44" height="42" src="assets/mark.svg" alt=""><span>Muhammad Jehan Rahman</span></a><small>© 2026 Muhammad Jehan Rahman. All rights reserved.</small><button class="credits-open js-only" type="button" aria-haspopup="dialog">Image credits</button><a href="#home">Back to top</a></footer>
 <div class="snowfield" aria-hidden="true"></div>
 <dialog id="sources" aria-labelledby="source-title"><div class="modal-body"><button type="button" autofocus class="dismiss" aria-label="Close"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
 <h2 id="source-title">Image <em>credits</em></h2>
 <h3>Project models</h3>
 <p>The scale models are 3D renders made in Blender for this site. The market model follows my own CAD floor plans, the Kazipur model follows our GIS site plan and the library model follows our studio plan. The others are illustrations. Photos, drawings and maps in the galleries come from the project teams.</p>
 <h3>Opening pictures</h3>
-<p>The Kazipur and market scenes are renders of the models described above. The hills and RUET gate pictures are personal photos. In the dark theme, the gate and satellite pictures are toned gold.</p>
+<p>The Kazipur and market scenes are renders of the models described above. The hills and RUET gate pictures and the round pictures of people and places are personal and project photos. In the dark theme, the gate and satellite pictures are toned gold.</p>
 <h3>Bangladesh in daylight</h3>
 <p>One view shows the Sundarbans coast in natural color. It uses the Landsat 7 mosaic credited below, brightened for the light theme. NASA’s <a href="https://science.nasa.gov/resource/ganges-river-delta/">Ganges River Delta</a> shows river channels in false color, and the third view shows <a href="https://science.nasa.gov/earth/earth-observatory/bangladesh-77364/">Bangladesh and the Himalayas</a>.</p>
 <h3>Sundarbans</h3>
@@ -318,5 +312,5 @@
 <a class="next-case" href="#case-market" data-case="market"><span>Next project</span><strong>Fire evacuation at RDA Market</strong><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M12 4.5v15"/></svg></a>
 </article>
 </section>
-<div class="halo" aria-hidden="true"></div>
+<div class="lantern" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div><div class="halo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </body></html>

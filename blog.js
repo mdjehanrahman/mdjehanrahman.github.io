@@ -111,7 +111,7 @@
   mode.addEventListener('click',() => {
     const day = !root.classList.contains('day');
     theme(day);
-    try { localStorage.setItem('atlas-theme',day ? 'light' : 'dark'); } catch { /* The choice lasts for this visit. */ }
+    try { localStorage.setItem('look',day ? 'light' : 'dark'); } catch { /* The choice lasts for this visit. */ }
   });
   function open(state) {
     menu.classList.toggle('open',state);
