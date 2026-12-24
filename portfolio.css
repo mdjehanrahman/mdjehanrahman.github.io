@@ -965,7 +965,7 @@ body:has(dialog[open]) .halo{opacity:0}
 .day .hero{background:linear-gradient(108deg,#ffc877 0,#ffdca3 24%,#ffecca 46%,#e9f0ea 78%);border-bottom:0;padding-bottom:64px}
 .day .hero-inner{min-height:clamp(620px,50vw,800px)}
 .day .scene{height:calc(100%)}
-.day .scene picture,.day .scene[data-view=hills] picture{mask-image:linear-gradient(98deg,transparent 3%,#0003 14%,#000c 30%,black 44%)}
+.day .scene picture,.day .scene[data-view=hills] picture{mask-image:linear-gradient(90deg,transparent 0,#0003 14%,#000b 32%,black 48%)}
 .day .scene-tools{bottom:150px}
 .day .terrain{opacity:.3}
 .day .hero:before{opacity:.4}
