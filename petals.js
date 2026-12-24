@@ -1,6 +1,6 @@
 'use strict';
-// By day, krishnachura and sonalu petals drift down the page and the mouse is the wind that moves them.
-// A click or tap throws up a small puff of petals. At night a tap on a touch screen throws golden sparks.
+// By day, autumn leaves fall across the page and the mouse is the wind that moves them. A click or tap
+// throws up a small puff of leaves. With reduced motion on, fewer leaves fall, and slowly. At night a tap on a touch screen throws golden sparks.
 // Scrolling with a finger never sets anything off.
 (() => {
   const root = document.documentElement, canvas = document.createElement('canvas'), ink = canvas.getContext('2d');
@@ -14,22 +14,55 @@
   let day = root.classList.contains('day');
   const wind = {x:-999,y:-999,vx:0,vy:0,at:0};
 
-  // Each petal is drawn once, large, and then stamped.
-  const petals = [['#ef4a1c','#a8230c'],['#f8742a','#bb3a10'],['#ffc929','#cf8a0a'],['#e2331f','#8d150d'],['#ffdc63','#d99a14']].map(([fill,dark]) => {
-    const c = document.createElement('canvas'), p = c.getContext('2d');
-    c.width = c.height = 72; p.translate(36,36);
-    const tone = p.createLinearGradient(0,-28,0,28);
-    tone.addColorStop(0,fill); tone.addColorStop(1,dark);
-    p.fillStyle = tone;
-    p.beginPath(); p.moveTo(0,29); p.bezierCurveTo(-9,16,-25,6,-20,-13); p.bezierCurveTo(-16,-27,-6,-26,0,-20); p.bezierCurveTo(6,-26,17,-26,20,-12); p.bezierCurveTo(24,6,9,16,0,29); p.fill();
-    p.strokeStyle = '#ffffff70'; p.lineWidth = 1.6; p.lineCap = 'round';
-    for (const s of [-1,0,1]) { p.beginPath(); p.moveTo(0,20); p.quadraticCurveTo(s * 7,2,s * 11,-13); p.stroke(); }
+  // Each leaf is drawn once, large, and then stamped. Half-width along the blade, from stem to tip.
+  const blades = {
+    mango: t => .135 * Math.pow(Math.sin(Math.PI * Math.pow(t,.92)),.85),
+    birch: t => .245 * Math.pow(Math.sin(Math.PI * Math.pow(t,.62)),1.15) * (1 + .055 * ((t * 15) % 1)),
+    banyan: t => .235 * Math.pow(Math.sin(Math.PI * Math.pow(t,.8)),.8),
+    oak: t => .24 * Math.pow(Math.sin(Math.PI * Math.pow(t,1.15)),.7) * (1 + .3 * Math.cos(t * 31))
+  };
+  const lobes = [[.05,.2],[.27,.29],[.25,.2],[.45,.08],[.38,.03],[.43,-.13],[.29,-.09],[.26,-.15],[.13,-.02],[.2,-.28],[.115,-.25],[0,-.46]];
+  function leaf(kind,light,mid,dark,back) {
+    const S = 168, c = document.createElement('canvas'), p = c.getContext('2d');
+    c.width = c.height = S; p.translate(S / 2,S / 2); p.scale(S,S); p.lineCap = p.lineJoin = 'round';
+    const bend = t => .035 * Math.sin(Math.PI * t), at = t => .3 - .74 * t, maple = kind === 'maple', edge = [];
+    if (maple) { for (const [x,y] of lobes) edge.push([x,y]); for (let n = lobes.length - 2; n >= 0; n--) edge.push([-lobes[n][0] * .97,lobes[n][1] + .008]); edge.push([0,.24]); }
+    else {
+      for (let n = 0; n <= 60; n++) edge.push([bend(n / 60) + blades[kind](n / 60),at(n / 60)]);
+      for (let n = 60; n >= 0; n--) edge.push([bend(n / 60) - blades[kind](n / 60) * .94,at(n / 60) + .006]);
+    }
+    p.strokeStyle = dark; p.lineWidth = .02;
+    p.beginPath(); p.moveTo(0,maple ? .22 : .3); p.quadraticCurveTo(.012,.38,-.035,.46); p.stroke();
+    p.beginPath(); edge.forEach(([x,y],n) => n ? p.lineTo(x,y) : p.moveTo(x,y)); p.closePath();
+    const tone = p.createRadialGradient(.02,.02,.02,0,0,.48);
+    tone.addColorStop(0,light); tone.addColorStop(.55,mid); tone.addColorStop(1,dark);
+    p.fillStyle = tone; p.fill();
+    p.save(); p.clip();
+    // One half sits in shade, and a few age spots keep it from looking printed.
+    p.fillStyle = 'rgba(60,20,0,.15)'; p.fillRect(-.5,-.5,.5,1);
+    p.fillStyle = 'rgba(80,30,5,.22)';
+    for (const [x,y,q] of [[.09,-.06,.013],[-.08,.08,.017],[.05,.13,.01],[-.05,-.17,.012]]) { p.beginPath(); p.arc(x,y,q,0,7); p.fill(); }
+    p.strokeStyle = 'rgba(255,240,205,.62)'; p.lineWidth = .009;
+    if (maple) for (const [x,y] of [[.42,-.12],[-.41,-.12],[.25,.27],[-.24,.27],[.19,-.26],[-.18,-.26]]) { p.beginPath(); p.moveTo(0,.2); p.quadraticCurveTo(x * .35,y * .4 + .05,x,y); p.stroke(); }
+    else for (let n = 1; n < 8; n++) for (const side of [-1,1]) {
+      const t = n / 8.6 + (side > 0 ? .02 : 0), w = blades[kind](Math.min(1,t + .1)) * .93;
+      p.beginPath(); p.moveTo(bend(t),at(t)); p.quadraticCurveTo(bend(t) + side * w * .55,at(t) - .03,bend(t) + side * w,at(t) - .1); p.stroke();
+    }
+    p.lineWidth = .015; p.beginPath();
+    if (maple) { p.moveTo(0,.24); p.lineTo(0,-.42); } else for (let n = 0; n <= 20; n++) p.lineTo(bend(n / 20),at(n / 20));
+    p.stroke();
+    if (back) { p.fillStyle = 'rgba(255,232,190,.34)'; p.fillRect(-.5,-.5,1,1); }
+    p.restore();
     return c;
-  });
+  }
+  const looks = [['maple','#ff9a3d','#e2521b','#a42a10'],['birch','#ffdb62','#f2ac22','#b9740e'],['oak','#d98a45','#a9572a','#6b3014'],
+    ['mango','#c9c153','#93962f','#5d661f'],['banyan','#ffab4a','#dd6a1c','#96370f'],['maple','#ffcf55','#f0982a','#b4590f'],
+    ['birch','#f0764a','#c23a22','#7e1c14'],['mango','#eba04c','#b8622a','#733213'],['oak','#f2b548','#cf7c1d','#8a4710'],['banyan','#d8cf62','#a9a035','#6c6b1e']];
+  const petals = looks.map(l => leaf(...l)), backs = looks.map(l => leaf(...l,true));
   const shade = petals.map(c => {
     const d = document.createElement('canvas'), p = d.getContext('2d');
-    d.width = d.height = 72; p.drawImage(c,0,0);
-    p.globalCompositeOperation = 'source-in'; p.fillStyle = '#5b2f14'; p.fillRect(0,0,72,72);
+    d.width = d.height = c.width; p.drawImage(c,0,0);
+    p.globalCompositeOperation = 'source-in'; p.fillStyle = '#5b2f14'; p.fillRect(0,0,c.width,c.width);
     return d;
   });
   const spark = document.createElement('canvas'); spark.width = spark.height = 64;
@@ -37,25 +70,29 @@
     s.addColorStop(0,'rgba(255,250,232,1)'); s.addColorStop(.2,'rgba(255,214,122,.9)'); s.addColorStop(.5,'rgba(255,160,54,.25)'); s.addColorStop(1,'rgba(255,140,40,0)');
     g.fillStyle = s; g.fillRect(0,0,64,64); }
 
-  const petal = (x,y) => ({x,y,vx:0,vy:0,fall:rand(17,34),size:W < 700 ? rand(12,19) : 14 + Math.pow(Math.random(),1.6) * 17,kind:Math.floor(Math.random() * petals.length),
-    turn:rand(0,6.28),spin:rand(-.7,.7),flip:rand(0,6.28),beat:rand(1,2.1),sway:rand(8,20),phase:rand(0,6.28)});
+  // near: 0 is far away (small, slow), 1 is close to the eye.
+  const petal = (x,y) => {
+    const near = Math.pow(Math.random(),1.5), phone = W < 700;
+    return {x,y,vx:0,vy:0,fall:22 + near * 24,size:(phone ? 22 : 29) + near * (phone ? 14 : 31),kind:Math.floor(Math.random() * petals.length),
+      turn:rand(0,6.28),spin:rand(-.25,.25),flip:rand(0,6.28),beat:rand(.5,1.15),sway:rand(26,52),phase:rand(0,6.28),pace:rand(.8,1.35)};
+  };
   function size() {
     const scale = Math.min(2,devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
     canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
     ink.setTransform(scale,0,0,scale,0,0);
-    const count = calm.matches ? 0 : W < 700 ? 5 : Math.min(24,Math.round(W / 85));
+    const count = W < 700 ? (calm.matches ? 6 : 8) : Math.min(calm.matches ? 9 : 20,Math.round(W / 90));
     while (drift.length < count) drift.push(petal(rand(0,W),rand(-40,H)));
     drift.length = count;
   }
-  function stamp(p,alpha) {
-    const wide = .3 + .7 * Math.abs(Math.cos(p.flip)), full = p.size * 1.3;
+  function stamp(p,alpha,rock = 0) {
+    const face = Math.cos(p.flip), wide = .34 + .66 * Math.abs(face), full = p.size * 1.15;
     for (const over of [false,true]) {
       ink.save();
-      ink.translate(p.x + (over ? 0 : p.size * .2),p.y + (over ? 0 : p.size * .36));
-      ink.rotate(p.turn); ink.scale(wide,1);
-      ink.globalAlpha = over ? alpha : alpha * .17;
-      ink.drawImage((over ? petals : shade)[p.kind],-full / 2,-full / 2,full,full);
+      ink.translate(p.x + (over ? 0 : p.size * .16),p.y + (over ? 0 : p.size * .34));
+      ink.rotate(p.turn + rock); ink.scale(wide,1);
+      ink.globalAlpha = over ? alpha : alpha * .16;
+      ink.drawImage((over ? face < 0 ? backs : petals : shade)[p.kind],-full / 2,-full / 2,full,full);
       ink.restore();
     }
   }
@@ -63,22 +100,27 @@
     const dt = Math.min(.04,(now - last) / 1000 || .016); last = now;
     ink.clearRect(0,0,W,H);
     const gust = Math.exp(-(now - wind.at) / 140);
+    const pace = calm.matches ? .5 : 1;
     if (day) for (const p of drift) {
       const dx = p.x - wind.x, dy = p.y - wind.y, far = dx * dx + dy * dy;
       if (gust > .05 && far < 62500) {
         const near = (1 - Math.sqrt(far) / 250) * gust * dt;
-        p.vx += wind.vx * near * 7; p.vy += wind.vy * near * 7;
+        p.vx += wind.vx * near * 9; p.vy += wind.vy * near * 9;
         p.spin += (wind.vx - wind.vy) * near * .02;
       }
       const slow = Math.exp(-dt * 1.5);
-      p.vx *= slow; p.vy *= slow; p.spin = Math.max(-7,Math.min(7,p.spin * Math.exp(-dt * .8) + (p.sway > 14 ? .004 : -.004)));
-      p.x += (p.vx + Math.sin(now / 1100 + p.phase) * p.sway + 7) * dt;
-      p.y += (p.vy + p.fall) * dt;
-      p.turn += p.spin * dt; p.flip += p.beat * dt * (1 + Math.hypot(p.vx,p.vy) / 160);
-      if (p.y > H + 30) { p.y = -24; p.x = rand(-20,W); p.vy = 0; }
-      if (p.y < -60) p.y = -50;
-      if (p.x > W + 30) p.x = -24; else if (p.x < -30) p.x = W + 24;
-      stamp(p,.95);
+      p.vx *= slow; p.vy *= slow; p.spin = Math.max(-6,Math.min(6,p.spin * Math.exp(-dt * .8) + (p.sway > 39 ? .0015 : -.0015)));
+      // A leaf swings from side to side like a pendulum and drops fastest in the middle of each swing.
+      p.phase += dt * p.pace * pace;
+      const swing = Math.cos(p.phase);
+      p.x += (p.vx + (swing * p.sway + 6) * pace) * dt;
+      p.y += (p.vy + p.fall * (.55 + .75 * swing * swing) * pace) * dt;
+      p.turn += p.spin * dt * (pace < 1 && !p.vx ? .5 : 1); p.flip += p.beat * dt * (pace + Math.hypot(p.vx,p.vy) / 130);
+      if (p.y > H + 40) { p.y = -40; p.x = rand(-20,W); p.vy = 0; }
+      if (p.y < -170) p.y = -160;
+      // Blown off the side: it is gone, and a new one starts from the top.
+      if (p.x > W + 60 || p.x < -60) { p.x = rand(0,W); p.y = rand(-160,-40); p.vx = p.vy = 0; }
+      stamp(p,1,Math.sin(p.phase) * .55);
     }
     rings = rings.filter(r => now - r.born < 520);
     for (const r of rings) {
@@ -112,7 +154,7 @@
     for (let k = 0; k < count && puffs.length < 45; k++) {
       const a = k / count * 6.28 + rand(-.25,.25), v = calm.matches ? 150 : rand(190,300);
       puffs.push(Object.assign(petal(x + Math.cos(a) * 12,y + Math.sin(a) * 12),{gold:!day,vx:Math.cos(a) * v,vy:Math.sin(a) * v - 40,
-        spin:rand(-5,5),size:day ? rand(14,20) : rand(8,15),born:now,life:rand(620,900)}));
+        spin:rand(-5,5),size:day ? rand(17,25) : rand(8,15),born:now,life:rand(620,900)}));
     }
     canvas.classList.add('on');
     wake();
@@ -148,7 +190,7 @@
 
   addEventListener('scroll',() => {
     const by = Math.max(-120,Math.min(120,scrollY - top)); top = scrollY;
-    for (const p of drift) { p.y -= by * .3; if (p.y < -40) p.y += H + 60; }
+    for (const p of drift) { p.y -= by * .3; if (p.y < -40 && by > 0) p.y += H + 60; }
   },{passive:true});
   addEventListener('resize',() => { if (innerWidth !== W || Math.abs(innerHeight - H) > 140) size(); },{passive:true});
   calm.addEventListener('change',() => { size(); wake(); });
