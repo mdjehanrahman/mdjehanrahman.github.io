@@ -103,14 +103,13 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
     }
   }
   function draw(now) {
-    const dt = Math.min(.04,(now - last) / 1000 || .016); last = now;
+    const gone = Math.max(0,now - last) / 1000 || .016, dt = Math.min(.04,gone); last = now;
     ink.clearRect(0,0,W,H); far.clearRect(0,0,W,H);
     const gust = Math.exp(-(now - wind.at) / 140);
     const pace = calm.matches ? .5 : 1;
     // Leaves fade away when they are stopped.
-    shownAs = Math.max(0,Math.min(1,shownAs + (falling ? dt * 4 : -dt * 2)));
+    shownAs = Math.max(0,Math.min(1,shownAs + (falling ? gone * 1.8 : -gone * 2.5)));
     if (day && shownAs) for (const p of drift) {
-      if (p.wait > now) continue;
       const dx = p.x - wind.x, dy = p.y - wind.y, gap = dx * dx + dy * dy;
       if (gust > .05 && gap < 62500) {
         const near = (1 - Math.sqrt(gap) / 250) * gust * dt;
@@ -209,8 +208,8 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
     const next = root.classList.contains('day'), fall = !root.classList.contains('no-leaves');
     if (fall !== falling) {
       falling = fall;
-      // A fresh start comes down from the top, a few leaves at a time.
-      if (fall) { shownAs = 1; const now = performance.now(); drift.forEach((p,n) => { p.x = rand(0,W); p.y = -30; p.vx = p.vy = 0; p.wait = now + n * rand(350,900); }); }
+      // A fresh start fades in with most leaves high on the page.
+      if (fall && !shownAs) drift.forEach(p => { p.x = rand(0,W); p.y = rand(-60,H * .6); p.vx = p.vy = 0; });
       wake();
     }
     if (next !== day) { day = next; puffs = []; rings = []; wake(); }

@@ -1051,6 +1051,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 
 /* ---------- Version 14: the snow button becomes a leaf button by day ---------- */
+.petals.behind{transition:opacity .45s}
+.no-leaves .petals.behind{opacity:0}
 .leaf-icon{display:none}
 .day .leaf-icon{display:block}
 .day .snow-icon{display:none}
