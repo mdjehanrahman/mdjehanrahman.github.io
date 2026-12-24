@@ -1,7 +1,7 @@
 'use strict';
 // Corner brackets frame whatever can be opened, as in a drawing program. At night the pointer carries
-// a soft light. By day it is the sun: it uncovers the street plan under the color, and pictures cast
-// their shadows away from it.
+// a soft light. By day it is the sun: pictures tilt toward it, their shadows fall away from it, and
+// the palm shadows on the page shift as it moves.
 (() => {
   const fine = matchMedia('(pointer:fine) and (hover:hover)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,28 +10,21 @@
   const TARGET = 'a,button,summary,[role=button]';
   let x = -500, y = -500, lx = x, ly = y, target = null, box = null, running = false;
   const root = document.documentElement;
-  const plan = document.createElement('i');
-  plan.className = 'plan';
-  plan.setAttribute('aria-hidden','true');
+  const palms = document.querySelector('.sun');
   const solids = [...document.querySelectorAll('.project .cover,.portrait img,.lab-stage canvas:not(.drift),.peek-pic img')];
   const near = new Set();
   const watch = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) near.add(e.target); else { near.delete(e.target); e.target.classList.remove('sunned'); }
   }));
   solids.forEach(el => watch.observe(el));
-  let day = root.classList.contains('day'), ground = null;
+  let day = root.classList.contains('day'), card = null;
   new MutationObserver(() => {
     day = root.classList.contains('day');
     if (!day) solids.forEach(el => el.classList.remove('sunned'));
     wake();
   }).observe(root,{attributes:true,attributeFilter:['class']});
   function sunlight() {
-    if (ground) {
-      const r = ground.getBoundingClientRect(), px = lx - r.left, py = ly - r.top;
-      plan.style.translate = px.toFixed(1) + 'px ' + py.toFixed(1) + 'px';
-      // The drawing stays still on the page while the lens moves over it.
-      plan.style.backgroundPosition = (132 - px).toFixed(1) + 'px ' + (132 - py).toFixed(1) + 'px';
-    }
+    if (palms) palms.style.translate = ((innerWidth / 2 - lx) * .045).toFixed(1) + 'px ' + ((innerHeight / 2 - ly) * .045).toFixed(1) + 'px';
     const boxes = [...near].map(el => [el,el.getBoundingClientRect()]);
     for (const [el,b] of boxes) {
       const small = b.width < 200, dx = b.left + b.width / 2 - lx, dy = b.top + b.height / 2 - ly;
@@ -42,15 +35,18 @@
       el.classList.add('sunned');
     }
   }
-  function settle(el) {
-    const next = el && el.closest ? el.closest('.field,.hero,.blog-hero') : null;
-    if (next !== ground) {
-      if (ground) ground.classList.remove('planned');
-      ground = next;
-      if (ground) { ground.append(plan); ground.classList.add('planned'); }
-    }
-    plan.classList.toggle('shown',Boolean(ground));
-    plan.classList.toggle('quiet',Boolean(el && el.closest && el.closest('p,h1,h2,h3,li,a,button,dl,time,details,.role,.paper')));
+  function lean(el) {
+    const next = el && el.closest ? el.closest('.project .cover') : null;
+    if (card && card !== next) { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); card.classList.remove('leaning'); }
+    card = next;
+    if (!card || calm.matches) return;
+    const r = card.parentElement.getBoundingClientRect(), b = card.getBoundingClientRect();
+    const across = Math.max(-1,Math.min(1,(x - b.left) / b.width * 2 - 1)), down = Math.max(-1,Math.min(1,(y - r.top) / b.height * 2 - 1));
+    card.style.setProperty('--rx',(down * -5).toFixed(2) + 'deg');
+    card.style.setProperty('--ry',(across * 6).toFixed(2) + 'deg');
+    card.style.setProperty('--gx',((across + 1) * 50).toFixed(1) + '%');
+    card.style.setProperty('--gy',((down + 1) * 50).toFixed(1) + '%');
+    card.classList.add('leaning');
   }
   function measure() {
     if (!target || !target.isConnected) return null;
@@ -92,17 +88,12 @@
       frame.classList.toggle('shown',Boolean(target));
     }
     lamp.classList.add('shown');
-    if (day) settle(e.target);
-    wake();
-  },{passive:true});
-  addEventListener('scroll',() => {
-    if (!day || x < 0) return;
-    settle(document.elementFromPoint(x,y));
+    if (day) lean(e.target);
     wake();
   },{passive:true});
   addEventListener('pointerdown',() => frame.classList.add('press'),{passive:true});
   addEventListener('pointerup',() => frame.classList.remove('press'),{passive:true});
-  const leave = () => { target = box = null; frame.classList.remove('shown'); lamp.classList.remove('shown'); plan.classList.remove('shown'); };
+  const leave = () => { target = box = null; frame.classList.remove('shown'); lamp.classList.remove('shown'); lean(null); };
   document.documentElement.addEventListener('pointerleave',leave);
   addEventListener('blur',leave);
   addEventListener('click',() => setTimeout(() => { if (target && !target.isConnected || document.querySelector('dialog[open]')) leave(); },30));
