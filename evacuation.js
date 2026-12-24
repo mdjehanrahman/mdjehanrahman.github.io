@@ -161,7 +161,7 @@
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++)
       if ((!x || !y || x === COLS-1 || y === ROWS-1) && solid[at(x,y)]) ctx.fillRect(x*SIZE,y*SIZE,SIZE,SIZE);
     for (const p of people) {
-      ctx.fillStyle = mix([31,107,116],[222,74,28],p.stuck);
+      ctx.fillStyle = mix([52,42,33],[222,74,28],p.stuck);
       ctx.beginPath(); ctx.arc(p.x*SIZE,p.y*SIZE,6.2,0,7); ctx.fill();
     }
     ctx.textAlign = 'center';

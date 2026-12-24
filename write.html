@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="day">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; media-src https:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://api.github.com; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<meta name="description" content="Private writing page.">
+<title>Write a post, Muhammad Jehan Rahman</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portfolio.css?v=5">
+<script src="mode.js?v=5"></script>
+<script defer src="write.js?v=5"></script>
+</head>
+<body id="top">
+<main class="writer">
+<a class="post-back" href="blog.html">Back to the blog</a>
+<h1>Write a post</h1>
+<p>Write in English or Bangla. Publishing opens GitHub, where only your own account can post to this blog.</p>
+<label for="title">Title</label><input id="title" type="text" maxlength="200" autocomplete="off">
+<label for="text">Your writing</label>
+<div class="marks" role="group" aria-label="Formatting"><button type="button" data-mark="bold"><b>Bold</b></button><button type="button" data-mark="italic"><i>Italic</i></button><button type="button" data-mark="heading">Heading</button><button type="button" data-mark="quote">Quote</button><button type="button" data-mark="list">List</button><button type="button" data-mark="link">Link</button></div>
+<textarea id="text"></textarea>
+<div class="status"><span id="state" role="status"></span><span id="count">0 words</span></div>
+<div class="actions"><button type="button" class="btn primary" id="publish">Publish on GitHub</button><button type="button" class="btn secondary" id="clear">Clear draft</button></div>
+<details><summary>Pictures, editing and taking a post down</summary><ul>
+<li><b>Add pictures:</b> press Publish, then drag them into the text box on GitHub before you press Create. The first one becomes the cover.</li>
+<li><b>Edit a post:</b> open it <a href="https://github.com/mdjehanrahman/mdjehanrahman.github.io/issues">in your list on GitHub</a> and choose Edit.</li>
+<li><b>Take a post down:</b> press Close issue on GitHub. Reopen it to bring the post back.</li>
+<li><b>Sort by topic:</b> add labels on GitHub. With two or more topics, buttons appear on the blog page.</li>
+<li>Changes reach readers within about five minutes.</li></ul></details>
+</main>
+</body>
+</html>

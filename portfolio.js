@@ -112,16 +112,19 @@
     emailTimer = setTimeout(() => {label.textContent = ''},2600);
   });
 
-  // Scene controls switch only between locally bundled satellite images.
+  // Scene controls switch between the pictures stored with this site.
   const switcher = one('.layer-toggle');
   const choices = one('.map-choices');
   const scene = one('.scene');
   const layers = all('.layer', choices);
   const base = one('picture',scene);
+  // Each entry is a file in assets/h, a short name and a description.
   const nightViews = [
-    ['sundarbans','Landsat 7 view of tidal channels in the Sundarbans along the Bay of Bengal.'],
-    ['night','NASA satellite view of night lights across Bangladesh.'],
-    ['char','Sentinel-2 view of river islands on the Jamuna near Kazipur.']
+    ['kazipur-night','Kazipur at night','3D model of a flood-resilient settlement at night, with lit windows and street lamps.'],
+    ['market-night','Market at night','3D model of the three floors of RDA Market, lit from inside, with glowing exits.'],
+    ['gate-gold','RUET gate','The arched main gate of RUET covered in small lights, toned gold.'],
+    ['sundarbans-gold','Sundarbans','Landsat view of the Sundarbans coast, toned gold on black.'],
+    ['lights-gold','Night lights','NASA view of night lights across Bangladesh, toned gold.']
   ];
   function layerMenu(show) {
     choices.hidden = !show;
@@ -134,9 +137,11 @@
   switcher.addEventListener('click', () => layerMenu(choices.hidden));
   let request = 0;
   const daylight = [
-    ['coast','Landsat view of river channels winding through the Sundarbans to the Bay of Bengal.'],
-    ['bengal','Bangladesh and the Himalayas seen from space.'],
-    ['delta','False-color Landsat view of the Ganges delta, Bangladesh.']
+    ['kazipur','Kazipur model','3D model of a flood-resilient settlement on the Jamuna River, in evening light.'],
+    ['sundarbans','Sundarbans','Landsat view of river channels winding through the Sundarbans to the Bay of Bengal.'],
+    ['hills','Above the clouds','Jehan seen from behind, facing hills and a valley full of cloud at sunrise.'],
+    ['bangladesh','Bangladesh','Bangladesh and the Himalayas seen from space.'],
+    ['delta','Ganges delta','False-color Landsat view of the Ganges delta, Bangladesh.']
   ];
   let scenes;
   const theme = one('.mode');
@@ -144,18 +149,17 @@
     ++request;
     root.classList.toggle('day',day);
     scenes = day ? daylight : nightViews;
-    const names=day?['Sundarbans','Bangladesh','Ganges delta']:['Sundarbans','Night lights','Jamuna River'];
     const label=day?'Switch to dark mode':'Switch to light mode';
     theme.setAttribute('aria-label',label);
     theme.title=label;
-    one('meta[name="theme-color"]').content=day?'#ffffff':'#06131e';
-    one('small',choices).textContent=day?'NASA Earth Observatory':'NASA & Copernicus';
+    one('meta[name="theme-color"]').content=day?'#ffffff':'#080807';
     layers.forEach((el,i)=>{
-      el.lastChild.textContent=names[i];
-      one('img',el).src=(day?'':'assets/')+scenes[i][0]+'-small.webp';
+      el.lastChild.textContent=el.title=scenes[i][1];
+      one('img',el).src='assets/h/'+scenes[i][0]+'-small.webp';
     });
-    const [key,alt]=scenes[Number(scene.dataset.layer)];
-    const prefix=(day?'':'assets/')+key;
+    const [key,,alt]=scenes[Number(scene.dataset.layer)];
+    const prefix='assets/h/'+key;
+    scene.dataset.view=key;
     one('source',base).srcset=prefix+'-small.webp';
     const img=one('img',base);
     img.alt=alt;
@@ -166,6 +170,8 @@
   applyTheme(dayMode);
   theme.addEventListener('click',()=>{
     dayMode=!dayMode;
+    scene.dataset.layer='0';
+    layers.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===0)));
     applyTheme(dayMode);
     motion(base,[{opacity:.38},{opacity:1}],400);
     try {localStorage.setItem('atlas-theme',dayMode?'light':'dark')} catch {}
@@ -174,19 +180,20 @@
     layerMenu(false);
     switcher.focus({preventScroll:true});
     const ticket = ++request;
-    const [key,alt] = scenes[n];
+    const [key,,alt] = scenes[n];
     const pic = new Image();
     pic.onload = () => {
       if (ticket !== request) return;
       layers.forEach((el,k) => el.setAttribute('aria-pressed',String(n === k)));
       scene.dataset.layer=String(n);
-      one('source',base).srcset = (dayMode?'':'assets/')+key+'-small.webp';
+      scene.dataset.view=key;
+      one('source',base).srcset = 'assets/h/'+key+'-small.webp';
       const img = one('img',base);
       img.alt=alt;
-      img.src=(dayMode?'':'assets/')+key+'.webp';
+      img.src='assets/h/'+key+'.webp';
       motion(img,[{opacity:.18},{opacity:1}],620);
     };
-    pic.src = (dayMode?'':'assets/')+key+(innerWidth<=760?'-small':'')+'.webp';
+    pic.src = 'assets/h/'+key+(innerWidth<=760?'-small':'')+'.webp';
   }));
   document.addEventListener('click',e => {
     if (!choices.hidden && !e.target.closest('.map-choices,.layer-toggle')) layerMenu(false);
@@ -345,7 +352,7 @@
     if (section !== active) {
       active = section;
       for (const link of activeLinks) {
-        if (link.hash === '#' + (active.id === 'model' ? 'research' : active.id)) link.setAttribute('aria-current','location');
+        if (link.hash === '#' + (({model:'research',life:'about'})[active.id] || active.id)) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
       }
     }
