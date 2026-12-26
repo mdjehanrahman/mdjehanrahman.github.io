@@ -111,7 +111,7 @@
   mode.addEventListener('click',() => {
     const day = !root.classList.contains('day');
     theme(day);
-    try { localStorage.setItem('look',day ? 'light' : 'dark'); } catch { /* The choice lasts for this visit. */ }
+    try { localStorage.setItem('view',day ? 'light' : 'dark'); } catch { /* The choice lasts for this visit. */ }
   });
   function open(state) {
     menu.classList.toggle('open',state);
@@ -123,8 +123,17 @@
   document.addEventListener('keydown',e => { if (e.key === 'Escape') open(false); });
 
   const list = one('#post-list'), article = one('#post');
+  if (!list) return;
   const wanted = Number(new URLSearchParams(location.search).get('post'));
+  let current = [];
+  document.addEventListener('post-sent',e => {
+    current = [shape(e.detail),...current];
+    try { localStorage.setItem('posts',JSON.stringify({time:Date.now(),posts:current})); } catch { /* Too large to save. */ }
+    list.replaceChildren(...current.map(p => card(p,'h2')));
+    ready();
+  });
   load().then(posts => {
+    current = posts;
     if (!wanted) {
       if (!posts.length) return note(list,'The first post is on its way','New writing will appear here. Until then, the projects and papers are on the home page.',['See the projects','index.html#research']);
       const topics = [...new Set(posts.flatMap(p => p.labels))];

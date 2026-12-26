@@ -173,7 +173,7 @@
     layers.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===0)));
     applyTheme(dayMode);
     motion(base,[{opacity:.38},{opacity:1}],400);
-    try {localStorage.setItem('look',dayMode?'light':'dark')} catch {}
+    try {localStorage.setItem('view',dayMode?'light':'dark')} catch {}
   });
   layers.forEach((b,n) => b.addEventListener('click', () => {
     layerMenu(false);

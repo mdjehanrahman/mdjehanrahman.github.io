@@ -267,13 +267,13 @@
   button.addEventListener('click',() => {
     if (root.classList.contains('day')) {
       const off = root.classList.toggle('no-leaves');
-      try { localStorage.setItem('leaves',off ? 'off' : 'on'); } catch { /* The choice lasts for this visit. */ }
+      try { localStorage.setItem('leaf-fall',off ? 'off' : 'on'); } catch { /* The choice lasts for this visit. */ }
       refresh();
       return;
     }
     const turnOn = !on;
     root.classList.toggle('no-snow',!turnOn);
-    try { localStorage.setItem('snow',turnOn ? 'on' : 'off'); } catch { /* The choice lasts for this visit. */ }
+    try { localStorage.setItem('snowfall',turnOn ? 'on' : 'off'); } catch { /* The choice lasts for this visit. */ }
     refresh();
   });
   const watch = new IntersectionObserver(list => list.forEach(e => {
@@ -297,10 +297,16 @@
   let wait;
   addEventListener('resize',() => { clearTimeout(wait); wait = setTimeout(refresh,180); },{passive:true});
   addEventListener('pointermove',e => { if (e.pointerType !== 'touch') brush(e.clientX,e.clientY,false); },{passive:true});
-  // Phones cancel pointer events when a page scrolls, so fingers are followed as touches.
-  ['touchstart','touchmove'].forEach(name => addEventListener(name,e => {
-    for (const t of e.changedTouches) brush(t.clientX,t.clientY,true);
-  },{passive:true}));
+  // A finger that slides along the snow rolls a ball. A tap or an up-and-down scroll does not.
+  let from = null;
+  addEventListener('touchstart',e => { const t = e.touches[0]; from = {x:t.clientX,y:t.clientY,roll:false}; },{passive:true});
+  addEventListener('touchmove',e => {
+    const t = e.changedTouches[0];
+    if (!from) return;
+    const across = Math.abs(t.clientX - from.x), down = Math.abs(t.clientY - from.y);
+    if (!from.roll) from.roll = across > 12 && across > down * 1.3;
+    if (from.roll) brush(t.clientX,t.clientY,true);
+  },{passive:true});
   addEventListener('pageshow',refresh);
   document.addEventListener('visibilitychange',refresh);
   document.addEventListener('posts-ready',gather);

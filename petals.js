@@ -1,8 +1,7 @@
 'use strict';
 // By day, autumn leaves fall across the page and the mouse is the wind that moves them. A click or tap
-// throws up a small puff of leaves. With reduced motion on, fewer leaves fall, and slowly. At night a tap on a touch screen throws golden sparks.
+// throws up a small puff of leaves. With reduced motion on, fewer leaves fall, and slowly.
 // Leaves pass behind the writing, pictures and buttons. Only one or two come in front.
-// Scrolling with a finger never sets anything off.
 (() => {
   const root = document.documentElement, canvas = document.createElement('canvas'), ink = canvas.getContext('2d');
   if (!ink) return;
@@ -13,7 +12,7 @@
   const behind = canvas.cloneNode(), far = behind.getContext('2d');
   behind.classList.add('behind');
   document.body.append(behind,canvas);
-  let W = 0, H = 0, drift = [], puffs = [], rings = [], last = 0, frame = 0, top = scrollY;
+  let W = 0, H = 0, drift = [], puffs = [], last = 0, frame = 0, top = scrollY;
   let day = root.classList.contains('day'), falling = !root.classList.contains('no-leaves'), shownAs = falling ? 1 : 0;
   const wind = {x:-999,y:-999,vx:0,vy:0,at:0};
 
@@ -68,15 +67,10 @@
     p.globalCompositeOperation = 'source-in'; p.fillStyle = '#5b2f14'; p.fillRect(0,0,c.width,c.width);
     return d;
   });
-  const spark = document.createElement('canvas'); spark.width = spark.height = 64;
-  { const g = spark.getContext('2d'), s = g.createRadialGradient(32,32,0,32,32,32);
-    s.addColorStop(0,'rgba(255,250,232,1)'); s.addColorStop(.2,'rgba(255,214,122,.9)'); s.addColorStop(.5,'rgba(255,160,54,.25)'); s.addColorStop(1,'rgba(255,140,40,0)');
-    g.fillStyle = s; g.fillRect(0,0,64,64); }
-
   // near: 0 is far away (small, slow), 1 is close to the eye.
   const petal = (x,y) => {
     const near = Math.pow(Math.random(),1.5), phone = W < 700;
-    return {x,y,vx:0,vy:0,fall:22 + near * 24,size:(phone ? 22 : 29) + near * (phone ? 14 : 31),kind:Math.floor(Math.random() * petals.length),
+    return {x,y,vx:0,vy:0,fall:22 + near * 24,size:(phone ? 14 : 18) + near * (phone ? 8 : 14),kind:Math.floor(Math.random() * petals.length),
       turn:rand(0,6.28),spin:rand(-.25,.25),flip:rand(0,6.28),beat:rand(.5,1.15),sway:rand(26,52),phase:rand(0,6.28),pace:rand(.8,1.35)};
   };
   function size() {
@@ -86,7 +80,7 @@
       c.width = Math.round(W * scale); c.height = Math.round(H * scale);
       to.setTransform(scale,0,0,scale,0,0);
     }
-const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,Math.min(11,Math.round(W / 170))), front = W < 700 || calm.matches ? 1 : 2;
+const count = W < 700 ? (calm.matches ? 2 : 3) : calm.matches ? 4 : 6, front = W < 700 ? 0 : 1;
     while (drift.length < count) drift.push(petal(rand(0,W),rand(-40,H)));
     drift.length = count;
     drift.forEach((p,n) => { p.front = n < front; });
@@ -130,40 +124,27 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
       if (p.x > W + 60 || p.x < -60) { p.x = rand(0,W); p.y = rand(-160,-40); p.vx = p.vy = 0; }
       if (p.front) stamp(p,.95 * shownAs,Math.sin(p.phase) * .55); else stamp(p,.6 * shownAs,Math.sin(p.phase) * .55,far);
     }
-    rings = rings.filter(r => now - r.born < 520);
-    for (const r of rings) {
-      const t = Math.max(0,(now - r.born) / 520), out = 1 - Math.pow(1 - t,3);
-      ink.globalAlpha = (1 - t) * .85; ink.lineWidth = 2.4 * (1 - t) + .4;
-      ink.strokeStyle = day ? '#d9481a' : '#ffd98a';
-      ink.beginPath(); ink.arc(r.x,r.y,16 + out * 44,0,7); ink.stroke();
-    }
     puffs = puffs.filter(p => now - p.born < p.life);
     for (const p of puffs) {
       const t = Math.max(0,(now - p.born) / p.life), slow = Math.exp(-dt * 3.4);
       p.vx *= slow; p.vy = p.vy * slow + 120 * dt;
       p.x += p.vx * dt; p.y += p.vy * dt;
       const alpha = t < .5 ? 1 : (1 - t) * 2;
-      if (p.gold) {
-        const s = p.size * (1 - t * .6);
-        ink.globalAlpha = alpha; ink.drawImage(spark,p.x - s,p.y - s,s * 2,s * 2);
-      } else { p.turn += p.spin * dt; p.flip += 5 * dt; stamp(p,alpha); }
+      p.turn += p.spin * dt; p.flip += 5 * dt; stamp(p,alpha);
     }
     ink.globalAlpha = 1;
-    const busy = !document.hidden && ((day && drift.length && (falling || shownAs)) || puffs.length || rings.length);
+    const busy = !document.hidden && ((day && drift.length && (falling || shownAs)) || puffs.length);
     canvas.classList.toggle('on',Boolean(busy));
     behind.classList.toggle('on',Boolean(busy && day));
     frame = busy ? requestAnimationFrame(draw) : 0;
   }
   const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(draw); } };
-  function puff(x,y,finger) {
-    const now = performance.now(), count = finger ? 9 : 7;
-    // The ring is only for fingers, which hide what is right under them.
-    if (finger) rings.push({x,y,born:now});
-    if (rings.length > 4) rings.shift();
+  function puff(x,y) {
+    const now = performance.now(), count = 6;
     for (let k = 0; k < count && puffs.length < 45; k++) {
       const a = k / count * 6.28 + rand(-.25,.25), v = calm.matches ? 150 : rand(190,300);
-      puffs.push(Object.assign(petal(x + Math.cos(a) * 12,y + Math.sin(a) * 12),{gold:!day,vx:Math.cos(a) * v,vy:Math.sin(a) * v - 40,
-        spin:rand(-5,5),size:day ? rand(17,25) : rand(8,15),born:now,life:rand(620,900)}));
+      puffs.push(Object.assign(petal(x + Math.cos(a) * 12,y + Math.sin(a) * 12),{vx:Math.cos(a) * v,vy:Math.sin(a) * v - 40,
+        spin:rand(-5,5),size:rand(12,18),born:now,life:rand(620,900)}));
     }
     canvas.classList.add('on');
     wake();
@@ -180,23 +161,6 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
   },{passive:true});
   addEventListener('pointerdown',e => { if (day && falling && e.pointerType === 'mouse' && e.button === 0) puff(e.clientX,e.clientY); },{passive:true});
 
-  // Touch: wait a moment to see whether the finger is tapping or scrolling.
-  let press = null, timer = 0;
-  const drop = () => { clearTimeout(timer); press = null; };
-  addEventListener('touchstart',e => {
-    drop();
-    if (e.touches.length !== 1) return;
-    const t = e.touches[0];
-    press = {x:t.clientX,y:t.clientY};
-    timer = setTimeout(() => { if (press) { puff(press.x,press.y,true); press = null; } },110);
-  },{passive:true});
-  addEventListener('touchmove',e => {
-    const t = e.changedTouches[0];
-    if (press && Math.hypot(t.clientX - press.x,t.clientY - press.y) > 7) drop();
-  },{passive:true});
-  addEventListener('touchcancel',drop,{passive:true});
-  addEventListener('touchend',() => { const p = press; drop(); if (p) puff(p.x,p.y,true); },{passive:true});
-
   addEventListener('scroll',() => {
     const by = Math.max(-120,Math.min(120,scrollY - top)); top = scrollY;
     for (const p of drift) { p.y -= by * .3; if (p.y < -40 && by > 0) p.y += H + 60; }
@@ -212,7 +176,7 @@ const count = W < 700 ? (calm.matches ? 3 : 4) : calm.matches ? 6 : Math.max(8,M
       if (fall && !shownAs) drift.forEach(p => { p.x = rand(0,W); p.y = rand(-60,H * .6); p.vx = p.vy = 0; });
       wake();
     }
-    if (next !== day) { day = next; puffs = []; rings = []; wake(); }
+    if (next !== day) { day = next; puffs = []; wake(); }
   }).observe(root,{attributes:true,attributeFilter:['class']});
   size();
   wake();
