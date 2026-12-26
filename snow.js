@@ -6,7 +6,7 @@
   const root = document.documentElement;
   const button = document.querySelector('.snow-switch');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const scale = Math.min(devicePixelRatio || 1,2);
+  const scale = Math.min(devicePixelRatio || 1,matchMedia('(pointer:coarse)').matches ? 1.5 : 2);
   const make = name => {
     const c = document.createElement('canvas');
     c.className = name;
@@ -122,6 +122,7 @@
       if (Math.abs(a[i] - mean) > 1.1) a[i] += (mean - a[i]) * .3;
     }
   }
+  const coarse = matchMedia('(pointer:coarse)').matches;
   function tick(time) {
     frame = requestAnimationFrame(tick);
     const dt = Math.min(.05,(time - last) / 1000 || .016);
@@ -163,7 +164,9 @@
     for (const d of live) {
       let grew = false;
       for (let i = 0; i < d.now.length; i++) if (d.now[i] < d.full[i] - .05) { d.now[i] += (d.full[i] - d.now[i]) * dt * .035; grew = true; }
-      if (grew || d.dirty) { settle(d); draw(d); }
+      // Phones repaint a growing drift only now and then, so scrolling stays smooth.
+      const wait = coarse && !(ball && ball.d === d) && time - (d.drawn || 0) < 400;
+      if ((grew || d.dirty) && !wait) { settle(d); draw(d); d.drawn = time; }
     }
   }
   let ball = null, speckle = seeded(9);

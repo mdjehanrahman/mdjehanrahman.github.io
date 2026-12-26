@@ -1061,17 +1061,20 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* ---------- Version 16: hobbies, resources, the posting desk, the name card and the phone menu ---------- */
 .mast nav{gap:clamp(.8rem,1.35vw,1.9rem)}
-.me-card{position:absolute;top:calc(100% - 6px);left:0;width:min(27rem,calc(100vw - 24px));box-sizing:border-box;display:grid;grid-template-columns:92px 1fr;gap:1.1rem;padding:1.25rem 1.35rem 1.35rem;border:1px solid var(--line);border-radius:6px 18px 18px 18px;background:#14110d;box-shadow:0 26px 60px -18px #000c;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:12% 0;transition:opacity .2s,transform .32s var(--ease),visibility 0s .3s}
+.me-card{position:absolute;top:calc(100% - 6px);left:0;width:min(27rem,calc(100vw - 24px));box-sizing:border-box;display:grid;grid-template-columns:92px 1fr;gap:1.1rem;padding:1.25rem 1.35rem 1.35rem;border:1px solid var(--line);border-radius:6px 18px 18px 18px;background:linear-gradient(150deg,#241a1066,#0f0c0a70);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:0 26px 60px -18px #000c,inset 0 1px #ffffff1f;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:12% 0;transition:opacity .2s,transform .32s var(--ease),visibility 0s .3s}
 .me-card.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .32s var(--ease)}
 .me-card img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);box-sizing:border-box}
 .me-card strong{font:600 1.28rem/1.2 var(--serif);letter-spacing:-.02em}
 .me-card p{margin:.35rem 0 .55rem;font-size:.97rem;line-height:1.5}
 .me-card a{font-weight:600;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:.22em;overflow-wrap:anywhere}
 .me-card .me-likes{margin:.95rem 0 .4rem;font-weight:600;color:var(--ink)}
-.me-card ul{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
-.me-card li{padding:.28rem .7rem;border-radius:8px;background:#f4b94f24;font-size:.9rem}
-.day .me-card{background:#fffaf0;box-shadow:0 26px 60px -20px #5b2f1480}
-.day .me-card li{background:#ffdf9e}
+.me-card ul{display:grid;gap:.3rem;margin:0;padding:0;list-style:none}
+.me-card li{display:flex;align-items:center;gap:.6rem;font-size:.97rem}
+.me-card li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+.day .me-card{border-color:#ffffff9c;background:linear-gradient(150deg,#fffaf07a,#fff3dc42);box-shadow:0 26px 60px -20px #5b2f1480,inset 0 1px #ffffffb8}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.me-card{background:#14110d}.day .me-card{background:#fffaf0}}
+.me-card p{color:var(--ink)}
+.day .me-card li{background:none}
 
 /* Between a phone and a wide screen the contact button keeps only its icon, so every page fits in the menu. */
 @media(max-width:1700px){.mast .contact-btn span{display:none}.mast .contact-btn{width:42px;min-height:42px;padding:0!important;flex:none;border-radius:50%}}
@@ -1204,8 +1207,73 @@ html:not(.day) .art-hero{background:radial-gradient(70% 90% at 76% 34%,#5a35147a
 .day .hobbies-hero{background:linear-gradient(108deg,#cfe2d6,#e6efe2 45%,#ffe9c4)}
 .day .resources-hero{background:linear-gradient(108deg,#f7b98f,#ffdcbd 48%,#ffeed3)}
 
-/* Nine links need a wider bar than the text below it */
-@media(min-width:1241px){.mast.wrap{width:min(94%,1500px)}.mast .contact-btn span{display:none}.mast .contact-btn{width:42px;min-height:42px;padding:0!important;flex:none;border-radius:50%}}
-
+/* The bar lines up with the text below it, with the same space between all nine links */
+@media(min-width:1241px){
+ .mast .contact-btn span{display:none}.mast .contact-btn{width:42px;min-height:42px;padding:0!important;flex:none;border-radius:50%;margin:0}
+ .mast.wrap{gap:.55rem}
+ .mast nav{flex:1;justify-content:space-between;gap:.4rem;margin:0 clamp(1.2rem,2.2vw,2.6rem)}
+}
+/* The blur sits behind the bar, so the name card can blur the page as well */
+header:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+header,.day header{backdrop-filter:none;-webkit-backdrop-filter:none}
+.day header{background:none}
+.day header:before{background:#fff6e5f2;backdrop-filter:blur(14px)}
 /* A reload at the top must stay at the top, so the ayah is seen */
 html,body{overflow-anchor:none}
+
+/* A tap: one small soft dot */
+.tap{position:fixed;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--teal);opacity:0;pointer-events:none;z-index:80}
+.day .tap{background:#17120c}
+@media(pointer:coarse){
+ .halo{display:none!important}
+ .btn:active,button:active,.soc:active,.project:active,.project:active .cover,.post-card:active{transform:none;scale:1}
+ .btn:active,button:active,.soc:active,.post-card:active,.file-get:active{opacity:.78}
+}
+
+/* Phones: nothing full-screen is blended, blurred or moved while the page scrolls */
+@media(max-width:760px),(pointer:coarse) and (max-width:1000px){
+ .day .sun{display:none}
+ .day header:before{background:#fff6e5;backdrop-filter:none}
+ .peek-pic{animation:none}
+ .scene-tools .map-open,.layer-toggle,.map-choices{backdrop-filter:none}
+}
+/* Phones: one thing in a row, one edge on the left, more room between things */
+@media(max-width:760px){
+ .day .field.field{padding-bottom:8rem}
+ .section-top,.section-top:has(.peek){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.1rem 1.2rem;margin-bottom:2.2rem}
+ .section-top>.peek{display:contents}
+ .section-top h2{margin:0}
+ .section-top .peek-pic,.latest .peek.small .peek-pic{width:74px;margin-right:9px}
+ .section-top .peek>p{grid-column:1/-1;max-width:none}
+ .latest .section-top{grid-template-columns:1fr}
+ .latest .section-top>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem 1.2rem;width:100%}
+ .latest .section-top .peek{display:contents}.latest .peek p{grid-column:1/-1}
+ .latest .section-top .btn{justify-self:start}
+ .station .peek,.lab-text .peek{display:none}
+
+ /* Projects: a row to swipe */
+ .projects,.snowing .projects{display:flex;gap:1.1rem;margin-inline:-6vw;padding:.4rem 6vw 1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6vw;scrollbar-width:none;overscroll-behavior-x:contain}
+ .projects::-webkit-scrollbar{display:none}
+ .snowing .projects{padding-top:2.4rem}.snowing #research .section-top{margin-bottom:1.2rem}
+ .projects>.project{flex:0 0 81%;scroll-snap-align:start}
+ .project h3,.project.wide h3{font-size:1.42rem}
+ .day .project .cover{box-shadow:0 14px 26px -18px #7a3d1c99}
+
+ /* Papers */
+ .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-6vw;padding-inline:6vw;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filters button{flex:none}
+ .paper-title{font-size:1.2rem;line-height:1.36;text-wrap:pretty}
+ .papers.short .paper:nth-of-type(n+5){display:none}
+ .more-papers{margin-top:1.8rem;width:100%;justify-content:center}
+
+ .portrait{width:100%;max-width:none}
+ .portrait img{width:100%;aspect-ratio:1.02;object-position:50% 72%}
+ .bio-text>p{line-height:1.72}
+ .role{padding-bottom:2.6rem}
+ .art-hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+ .ready .mast nav a{padding:1.02rem 0}
+}
+@media(max-width:374px){.projects,.snowing .projects{margin-inline:-5vw;padding-inline:5vw;scroll-padding-inline:5vw}.filters{margin-inline:-5vw;padding-inline:5vw}}
+@media(max-width:760px){.ready .filters.js-only{display:flex!important}}
+@media(max-width:760px){.portrait:before{display:none!important}}

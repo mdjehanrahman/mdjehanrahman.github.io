@@ -59,6 +59,23 @@
     one('#filter-status').textContent = visible === 1 ? 'Showing 1 entry' : 'Showing ' + visible + ' entries';
     schedule();
   }
+  // Phones first show four papers, with a button for the rest.
+  const shelf = one('.papers');
+  if (shelf && matchMedia('(max-width:760px)').matches) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn secondary more-papers';
+    more.textContent = 'Show all ' + shelf.querySelectorAll('.paper').length + ' papers';
+    const full = () => { shelf.classList.remove('short'); more.remove(); };
+    more.addEventListener('click',full);
+    filters.forEach(b => b.addEventListener('click',full));
+    if (!/^#paper-/.test(location.hash)) {
+      shelf.querySelectorAll('.paper[open]').forEach(p => { p.open = false; });
+      shelf.classList.add('short');
+      shelf.after(more);
+      addEventListener('hashchange',() => { if (/^#paper-/.test(location.hash)) full(); });
+    }
+  }
   filters.forEach(b => b.addEventListener('click', () => filterPapers(b.dataset.filter)));
   all('details').forEach(el => {
     el.addEventListener('toggle', () => {
@@ -364,14 +381,14 @@
   }
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',() => {
-    if (innerWidth > 940 && menu.classList.contains('open')) toggleMenu(false);
+    if (innerWidth > 1240 && menu.classList.contains('open')) toggleMenu(false);
     schedule();
   },{passive:true});
   window.addEventListener('load',schedule);
   if (typeof detail.showModal === 'function') root.classList.add('ready');
   schedule();
 
-  if ('IntersectionObserver' in window && !reduce.matches) {
+  if ('IntersectionObserver' in window && !reduce.matches && !matchMedia('(max-width:760px)').matches) {
     // Nothing depends on these animations for visibility.
     const observer = new IntersectionObserver(entries => {
       for (const {target,isIntersecting} of entries) if (isIntersecting) {
@@ -384,7 +401,7 @@
   }
 
   document.addEventListener('pointerdown',e => {
-    if (reduce.matches || e.button !== 0 || !Element.prototype.animate) return;
+    if (e.pointerType !== 'mouse' || reduce.matches || e.button !== 0 || !Element.prototype.animate) return;
     const el = e.target.closest('.btn,.filters button,.switch,.dismiss,.map-open,.copy,.return-map');
     if (!el) return;
     const wave = document.createElement('span');

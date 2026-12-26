@@ -15,7 +15,7 @@
     achievements:{title:'New achievement',hint:'What did you achieve? The first line becomes the title.',done:'It’s on your Achievements page.'},
     resources:{title:'New resource',hint:'Describe it: what it is, who it helps, how to use it.',done:'It’s on your Resources page.'}
   }[KIND];
-  const TOPICS = ['Remote sensing','App development','Geospatial data science','Book reading','Other'];
+  const TOPICS = ['Remote sensing','App development','Geospatial data science','Books','Other'];
   const el = (tag,name,text) => {
     const n = document.createElement(tag);
     if (name) n.className = name;
