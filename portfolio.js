@@ -174,7 +174,11 @@
       el.lastChild.textContent=el.title=scenes[i][1];
       one('img',el).src='assets/h/'+scenes[i][0]+'-small.webp';
     });
-    const [key,,alt]=scenes[Number(scene.dataset.layer)];
+    // The RUET gate opens the night view, the Kazipur model opens the day view.
+    const first=day?0:2;
+    scene.dataset.layer=String(first);
+    layers.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===first)));
+    const [key,,alt]=scenes[first];
     const prefix='assets/h/'+key;
     scene.dataset.view=key;
     one('source',base).srcset=prefix+'-small.webp';
@@ -186,8 +190,6 @@
   applyTheme(dayMode);
   theme.addEventListener('click',()=>{
     dayMode=!dayMode;
-    scene.dataset.layer='0';
-    layers.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===0)));
     applyTheme(dayMode);
     motion(base,[{opacity:.38},{opacity:1}],400);
     try {localStorage.setItem('view',dayMode?'light':'dark')} catch {}
