@@ -59,9 +59,11 @@
     one('#filter-status').textContent = visible === 1 ? 'Showing 1 entry' : 'Showing ' + visible + ' entries';
     schedule();
   }
-  // Phones first show four papers, with a button for the rest.
+  // Phones start with every list in About closed.
+  if (matchMedia('(max-width:760px)').matches) all('.credentials details[open]').forEach(el => { el.open = false; });
+  // The list first shows four papers, with a button for the rest.
   const shelf = one('.papers');
-  if (shelf && matchMedia('(max-width:760px)').matches) {
+  if (shelf) {
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'btn secondary more-papers';

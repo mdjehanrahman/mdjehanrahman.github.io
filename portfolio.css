@@ -1301,3 +1301,125 @@ body{-webkit-text-size-adjust:var(--text,100%);text-size-adjust:var(--text,100%)
 }
 @media(max-width:560px){.ready .mast .brand span{font-size:1rem}}
 @media(max-width:374px){.intro .btn{font-size:.88rem;padding:0 .4rem}.where{font-size:.86rem}}
+
+/* ---------- Compact layout: smaller type, shorter sections, less scrolling ---------- */
+.papers.short .paper:nth-of-type(n+5){display:none}
+.paper summary{padding:.95rem 0}
+.abstract{margin-top:-.2rem;margin-bottom:1.3rem}
+.more-papers{margin-top:1.2rem}
+.credentials summary{font-size:1.25rem;padding:.85rem 0}
+.records{padding-bottom:.9rem}.records>div{padding:.45rem 0}
+.project .project-info{padding:.8rem .4rem 0 0}
+.project h3,.project.wide h3{font-size:1.22rem;margin:.2rem 0 .3rem}
+.question{font-size:.94rem;line-height:1.5}
+.role h3{font-size:1.22rem;margin:.35rem 0 .3rem}
+.role p{margin:.5rem 0;line-height:1.55}
+.post-body{font-size:1.03rem;line-height:1.7;margin-top:1.6rem}
+.post-body :is(h1,h2){font-size:1.5rem;margin:1.9rem 0 .7rem}
+.post-body :is(h3,h4){font-size:1.22rem;margin:1.6rem 0 .6rem}
+.post-card h2,.shelf-item h2{font-size:1.45rem}
+.shelf-item{padding-bottom:1.6rem;margin-bottom:1.6rem}
+.shelf-text p{font-size:1rem;line-height:1.65}
+.wall{gap:.85rem}
+.wall li{padding:1rem 1.1rem;gap:1rem}
+.wall h3{font-size:1.15rem}.wall p{font-size:.95rem}
+.badge{width:50px;height:50px;font-size:1.3rem}
+.modal-body h2,.case-text h2{font-size:clamp(1.55rem,2.2vw,1.95rem)}
+.case-text .case-q{font-size:1.1rem}
+
+@media(min-width:761px){
+ html{font-size:93.75%}
+ h2{font-size:clamp(1.9rem,2.5vw,2.5rem)}
+ .block{padding-block:clamp(2.8rem,3.8vw,4.2rem)}
+ .day .field.field{padding-bottom:clamp(6.6rem,9.4vw,9.4rem)}
+ .day #contact.field{padding-bottom:clamp(2.6rem,3.6vw,4rem)}
+ #contact{padding-block:clamp(2.6rem,3.6vw,4rem)}
+ .section-top{margin-bottom:1.4rem}
+ .snowing #research .section-top{margin-bottom:2.9rem}
+ .snowing .projects{row-gap:3.3rem}
+ .snowing .life .section-top{margin-bottom:2.9rem}
+
+ /* About */
+ .bio{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(2rem,4.4vw,4.4rem);margin-bottom:1.8rem}
+ .portrait img{max-height:290px;width:100%}
+ .bio h2{margin:.5rem 0 .8rem}
+ .station p,.bio p,#contact p,.lede,.peek p{font-size:1.03rem;line-height:1.62}
+ .bio p{max-width:46em}
+
+ /* Projects: three, then four */
+ .projects{row-gap:1.9rem}
+ .projects>.project:nth-child(-n+3){grid-column:span 4}
+ .projects>.project:nth-child(n+4){grid-column:span 3}
+ .projects>.project .cover{aspect-ratio:auto;height:clamp(150px,14.6vw,226px)}
+ .projects>.project:nth-child(n+4) .cover{height:clamp(130px,11.4vw,176px)}
+
+ /* Evacuation model */
+ .lab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem)}
+ .lab-stage{max-width:560px;width:100%;justify-self:end}
+ .lab p{margin-top:.7rem}.lab-controls{margin-top:1.1rem}
+ .lab-text .peek{display:none}
+
+ /* Papers */
+ .paper summary{grid-template-columns:9rem minmax(0,1fr) 44px;gap:1.4rem}
+ .paper-title{font-size:1.16rem;line-height:1.35;text-wrap:pretty}
+ .titleline{max-width:none}
+ .titleline .source{margin-top:.2rem;font-size:.94rem}
+ .abstract{margin-left:10.4rem;margin-right:4rem}
+ .filters{margin-bottom:1.1rem}
+ .filters button{min-height:38px}
+
+ /* Experience: the heading on top, three roles in a row */
+ #experience .split{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+ .station{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:3rem;align-items:center}
+ .station>*{grid-column:1}
+ .station h2{margin:.4rem 0 .5rem}
+ .station>p{max-width:42em}
+ .station .btn{grid-column:2;grid-row:1/4;margin:0}
+ .station .peek{display:none}
+ .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.2vw,2.2rem);align-items:stretch}
+ .role,.role:last-child{padding:1.3rem 0 0;border-left:0;border-top:1px solid #6d604c;display:flex;flex-direction:column}
+ .role:before{top:-6px;left:0}
+ .role .case-link{margin-top:auto}
+
+ /* Contact */
+ #contact h2{margin:.5rem 0 .6rem}
+ #contact .peek-pic{width:96px}
+ .latest-list{gap:1.4rem}
+
+ /* Project window */
+ #study-detail{width:min(92%,860px)}
+ .gallery figure img{max-height:min(44vh,400px)}
+ dialog{width:min(92%,680px)}
+
+ /* Other pages */
+ .art-hero h1,.blog-hero h1{font-size:clamp(2.4rem,4vw,3.9rem)}
+ .art-hero.blog-hero{padding-block:clamp(1.6rem,2.4vw,2.6rem)}
+ .art-hero img{max-height:300px;object-fit:contain}
+ .post-head h1{font-size:clamp(1.9rem,3.2vw,2.8rem)}
+ .record{padding-block:2.4rem 3rem}
+ .record h2{margin-bottom:1.1rem}
+ .snowing :is(.record,.shelf-list){padding-top:clamp(4rem,5vw,5rem)}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .projects>.project:nth-child(n){grid-column:span 4}
+ .projects>.project:nth-child(n) .cover{height:20vw}
+ .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .role{padding-bottom:1rem!important}
+}
+@media(max-width:760px){
+ .block{padding-block:2.4rem}
+ .day .field.field{padding-bottom:6rem}
+ .day #contact.field{padding-bottom:2.6rem}
+ .section-top,.section-top:has(.peek){margin-bottom:1.3rem;gap:.7rem 1rem}
+ .bio{margin-bottom:1.4rem}
+ .portrait{width:min(62%,230px)}
+ .bio-text>p{line-height:1.62}
+ .projects>.project{flex-basis:66%}
+ .project h3,.project.wide h3{font-size:1.16rem}
+ .paper-title{font-size:1.05rem;line-height:1.35}
+ .role{padding-bottom:1.5rem}
+ .lab-text h2{margin-top:0}
+ #contact .peek-pic{width:92px}
+ .post-head h1{font-size:clamp(1.65rem,7vw,2.2rem)}
+ .gallery figure img{aspect-ratio:1.6}
+}
