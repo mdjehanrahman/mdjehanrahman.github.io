@@ -1277,3 +1277,27 @@ html,body{overflow-anchor:none}
 @media(max-width:374px){.projects,.snowing .projects{margin-inline:-5vw;padding-inline:5vw;scroll-padding-inline:5vw}.filters{margin-inline:-5vw;padding-inline:5vw}}
 @media(max-width:760px){.ready .filters.js-only{display:flex!important}}
 @media(max-width:760px){.portrait:before{display:none!important}}
+
+/* Phones: smaller text everywhere. mode.js sets --text when the phone enlarges all text. */
+body{-webkit-text-size-adjust:var(--text,100%);text-size-adjust:var(--text,100%)}
+@media(max-width:760px){
+ html{font-size:93.75%}
+ h1{font-size:clamp(2.1rem,10.2vw,4.2rem)}
+ h2,.study h2{font-size:clamp(1.65rem,6.7vw,2.4rem)}
+ .art-hero h1,.blog-hero h1{font-size:clamp(2.2rem,10.6vw,3.4rem)}
+ .ayah footer{font-size:.9rem}
+ .eyebrow,.kicker,.intro .eyebrow,.project .kicker{font-size:.93rem}
+ .intro p,.lede,.peek p,.station p,.bio p,#contact p{font-size:1rem}
+ .ayah p{font-size:1.8rem}
+ .project h3,.project.wide h3{font-size:1.36rem}
+ .paper-title{font-size:1.16rem}
+ .where{font-size:.9rem}
+ .intro .btn{font-size:.93rem;min-height:44px;padding:0 .6rem}
+ .btn{min-height:44px}
+ .shelf-item h2,.post-card h2{font-size:1.5rem}
+ .shelf-text p,.post-body{font-size:1.03rem}
+ .post-head h1{font-size:clamp(1.9rem,8vw,2.8rem)}
+ .email-row a{font-size:1rem}
+}
+@media(max-width:560px){.ready .mast .brand span{font-size:1rem}}
+@media(max-width:374px){.intro .btn{font-size:.88rem;padding:0 .4rem}.where{font-size:.86rem}}
